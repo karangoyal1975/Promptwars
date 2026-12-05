@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HookBreak — Instant Multilingual Scam &amp; Panic Mode Shield</title>
+  <meta name="description" content="HookBreak: Break the scam hook before you pay. 100% free public-safety scam call, message, and link scanner for 19 Indian & European languages with direct Government of India reporting and Panic Mode." />
+
+  <!-- Google Fonts: Atkinson Hyperlegible & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       HOOKBREAK LIQUID GLASS DESIGN SYSTEM (WARM CREAM DEFAULT + DARK GLASS)
+       ========================================================================== */
+    :root {
+      --font-display: 'Atkinson Hyperlegible', 'Inter', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', 'Atkinson Hyperlegible', system-ui, -apple-system, sans-serif;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Warm Off-White / Cream Liquid Glass (Default) */
+      --bg-base: #FAF7F2;
+      --text-primary: #181614;
+      --text-secondary: #4E4942;
+      --text-muted: #6B645B;
+
+      --glass-bg: rgba(255, 253, 248, 0.72);
+      --glass-bg-strong: rgba(255, 252, 246, 0.88);
+      --glass-bg-hover: rgba(255, 253, 250, 0.92);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-border-subtle: rgba(45, 38, 28, 0.13);
+      --glass-border-strong: rgba(29, 78, 216, 0.34);
+      --glass-highlight: inset 0 1px 2px rgba(255, 255, 255, 0.98), inset 1px 0 1px rgba(255, 255, 255, 0.76);
+      --glass-shadow: 0 20px 45px -15px rgba(45, 38, 28, 0.1), 0 4px 16px -4px rgba(45, 38, 28, 0.05);
+
+      --pill-track: rgba(45, 38, 28, 0.065);
+      --pill-thumb: linear-gradient(135deg, #1D4ED8, #0F766E);
+      --input-bg: rgba(255, 253, 249, 0.92);
+      --input-border: rgba(45, 38, 28, 0.16);
+      --sheen-color: rgba(255, 255, 255, 0.9);
+
+      --accent-blue: #1D4ED8;
+      --accent-teal: #0F766E;
+      --accent-red: #C81E1E;
+      --accent-amber: #B45309;
+    }
+
+    html[data-theme="dark"] {
+      /* Deep Obsidian-Sapphire Dark Liquid Glass */
+      --bg-base: #060A14;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-bg-strong: rgba(10, 17, 35, 0.86);
+      --glass-bg-hover: rgba(255, 255, 255, 0.105);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-subtle: rgba(255, 255, 255, 0.14);
+      --glass-border-strong: rgba(56, 189, 248, 0.48);
+      --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.3), inset 1px 0 1px rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 22px 50px -16px rgba(0, 0, 0, 0.65), 0 4px 16px -4px rgba(0, 0, 0, 0.4);
+
+      --pill-track: rgba(255, 255, 255, 0.08);
+      --pill-thumb: linear-gradient(135deg, #2563EB, #06B6D4);
+      --input-bg: rgba(15, 23, 42, 0.72);
+      --input-border: rgba(255, 255, 255, 0.18);
+      --sheen-color: rgba(255, 255, 255, 0.14);
+
+      --accent-blue: #60A5FA;
+      --accent-teal: #34D399;
+      --accent-red: #F87171;
+      --accent-amber: #FBBF24;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      transition: background-color 0.45s var(--spring), color 0.35s var(--spring);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.02em;
+    }
+
+    /* Accessible 4px keyboard focus ring */
+    :focus-visible {
+      outline: 4px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       LIVELY LIQUID PARTICLE CANVAS + DRIFTING AURORA ORBS
+       ========================================================================== */
+    .liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg-base);
+      transition: background 0.55s var(--spring);
+    }
+
+    #liquidCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.82;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(84px);
+      opacity: 0.44;
+      will-change: transform;
+    }
+    html[data-theme="dark"] .liquid-orb { opacity: 0.34; }
+
+    .orb-1 {
+      width: 56vw; height: 56vw; max-width: 740px; max-height: 740px;
+      top: -18%; left: -12%;
+      background: radial-gradient(circle, #FDBA74 0%, rgba(253, 230, 138, 0.48) 45%, transparent 72%);
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 50vw; height: 50vw; max-width: 680px; max-height: 680px;
+      top: 12%; right: -14%;
+      background: radial-gradient(circle, #93C5FD 0%, rgba(167, 243, 208, 0.36) 45%, transparent 72%);
+      animation: drift2 26s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 52vw; height: 52vw; max-width: 700px; max-height: 700px;
+      bottom: -16%; left: 22%;
+      background: radial-gradient(circle, #FDA4AF 0%, rgba(253, 230, 138, 0.36) 45%, transparent 72%);
+      animation: drift3 24s ease-in-out infinite alternate;
+    }
+
+    html[data-theme="dark"] .orb-1 { background: radial-gradient(circle, #2563EB 0%, transparent 70%); }
+    html[data-theme="dark"] .orb-2 { background: radial-gradient(circle, #06B6D4 0%, transparent 70%); }
+    html[data-theme="dark"] .orb-3 { background: radial-gradient(circle, #6366F1 0%, transparent 70%); }
+
+    .orb-verdict {
+      width: 66vw; height: 66vw; max-width: 860px; max-height: 860px;
+      top: 0; left: 50%; transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.7s var(--spring), background 0.7s var(--spring);
+    }
+    body.verdict-scam .orb-verdict {
+      background: radial-gradient(circle, #EF4444 0%, rgba(220, 38, 38, 0.3) 45%, transparent 72%);
+      opacity: 0.34;
+    }
+    body.verdict-warn .orb-verdict {
+      background: radial-gradient(circle, #F59E0B 0%, rgba(217, 119, 6, 0.28) 45%, transparent 72%);
+      opacity: 0.3;
+    }
+    body.verdict-safe .orb-verdict {
+      background: radial-gradient(circle, #10B981 0%, rgba(5, 150, 105, 0.28) 45%, transparent 72%);
+      opacity: 0.28;
+    }
+
+    @keyframes drift1 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(8%, 10%) scale(1.1); } }
+    @keyframes drift2 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-9%, 11%) scale(1.08); } }
+    @keyframes drift3 { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(6%, -10%) scale(1.1); } }
+
+    /* ==========================================================================
+       FROSTED LIQUID GLASS SURFACES & SPECULAR HIGHLIGHTS
+       ========================================================================== */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+    html[data-theme="light"] .glass { border-color: var(--glass-border-subtle); }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+    html[data-theme="light"] .glass-strong { border-color: rgba(45, 38, 28, 0.11); }
+
+    .glass-hover {
+      transition: transform 0.32s var(--spring), background 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+
+    .glass-sheen {
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-sheen::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--sheen-color),
+        transparent 62%
+      );
+    }
+    .glass-sheen:hover::before { opacity: 0.42; }
+
+    .text-fluid-blue {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    html[data-theme="dark"] .text-fluid-blue {
+      background: linear-gradient(135deg, #60A5FA 0%, #22D3EE 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* ==========================================================================
+       BUTTONS & INPUTS
+       ========================================================================== */
+    .btn-liquid-primary {
+      background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 10px 24px -8px rgba(29, 78, 216, 0.45);
+      transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), opacity 0.2s ease;
+    }
+    .btn-liquid-primary:hover:not(:disabled) {
+      transform: translateY(-1.5px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 14px 28px -8px rgba(29, 78, 216, 0.55);
+    }
+    .btn-liquid-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-liquid-emerald {
+      background: linear-gradient(135deg, #0F766E 0%, #059669 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 10px 24px -8px rgba(15, 118, 110, 0.45);
+      transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring);
+    }
+    .btn-liquid-emerald:hover { transform: translateY(-1.5px); }
+
+    .btn-liquid-panic {
+      background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 10px 26px -6px rgba(220, 38, 38, 0.58);
+      transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring);
+    }
+    .btn-liquid-panic:hover {
+      transform: translateY(-1.5px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 14px 30px -6px rgba(220, 38, 38, 0.7);
+    }
+
+    .field-input {
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: 1.5px solid var(--input-border);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .field-input::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+    }
+
+    /* ==========================================================================
+       ZERO-WRAP SINGLE-ROW LIVE MULTILINGUAL ALERT TICKER
+       ========================================================================== */
+    .ticker-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      overflow: hidden;
+      padding: 7px 10px;
+      border-radius: 9999px;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+
+    .ticker-live-badge {
+      flex-shrink: 0;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #DC2626, #991B1B);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px -2px rgba(220, 38, 38, 0.45);
+      white-space: nowrap;
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .ticker-track {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      width: max-content;
+      white-space: nowrap;
+      animation: tickerMarquee 44s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-bar:hover .ticker-track,
+    .ticker-bar:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 12px;
+      padding-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      line-height: 1.2;
+      color: var(--text-primary);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--glass-highlight);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring), background 0.25s ease, border-color 0.25s ease;
+    }
+    .ticker-pill:hover {
+      transform: translateY(-1px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+    }
+
+    .ticker-cc {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .cc-in { background: rgba(234, 88, 12, 0.16); color: #C2410C; border: 1px solid rgba(234, 88, 12, 0.32); }
+    .cc-nl { background: rgba(37, 99, 235, 0.14); color: #1D4ED8; border: 1px solid rgba(37, 99, 235, 0.3); }
+    .cc-de { background: rgba(180, 83, 9, 0.15); color: #B45309; border: 1px solid rgba(180, 83, 9, 0.32); }
+    .cc-pl { background: rgba(220, 38, 38, 0.14); color: #C81E1E; border: 1px solid rgba(220, 38, 38, 0.3); }
+    .cc-fr { background: rgba(79, 70, 229, 0.14); color: #4338CA; border: 1px solid rgba(79, 70, 229, 0.3); }
+    .cc-es { background: rgba(15, 118, 110, 0.14); color: #0F766E; border: 1px solid rgba(15, 118, 110, 0.3); }
+
+    html[data-theme="dark"] .cc-in { color: #FDBA74; }
+    html[data-theme="dark"] .cc-nl { color: #93C5FD; }
+    html[data-theme="dark"] .cc-de { color: #FCD34D; }
+    html[data-theme="dark"] .cc-pl { color: #FCA5A5; }
+    html[data-theme="dark"] .cc-fr { color: #A5B4FC; }
+    html[data-theme="dark"] .cc-es { color: #5EEAD4; }
+
+    .ticker-lang { font-weight: 700; color: var(--text-primary); }
+    .ticker-dot { opacity: 0.45; font-weight: 700; }
+    .ticker-msg { color: var(--text-secondary); font-weight: 500; }
+    .ticker-help {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: rgba(29, 78, 216, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(29, 78, 216, 0.24);
+    }
+
+    @keyframes tickerMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       SLIDING SEGMENTED PILL TABS
+       ========================================================================== */
+    .segmented-track {
+      position: relative;
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 9999px;
+      background: var(--pill-track);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .segmented-thumb {
+      position: absolute;
+      top: 5px; bottom: 5px; left: 5px;
+      border-radius: 9999px;
+      background: var(--pill-thumb);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42), 0 6px 18px -4px rgba(29, 78, 216, 0.45);
+      transition: transform 0.42s var(--spring), width 0.42s var(--spring);
+      z-index: 1;
+    }
+    .segmented-btn {
+      position: relative;
+      z-index: 2;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.26s ease;
+    }
+    .segmented-btn[aria-selected="true"] { color: #FFFFFF; }
+
+    /* ==========================================================================
+       VOICE EQUALIZER & FLOATING EMBLEM
+       ========================================================================== */
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 15px; }
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: eqBounce 0.65s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bar:nth-child(2) { height: 14px; animation-delay: 0.14s; }
+    .eq-bar:nth-child(3) { height: 9px; animation-delay: 0.28s; }
+    .eq-bar:nth-child(4) { height: 15px; animation-delay: 0.1s; }
+    @keyframes eqBounce { 0% { transform: scaleY(0.32); } 100% { transform: scaleY(1); } }
+
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    .animate-float { animation: floatSlow 4.8s ease-in-out infinite; }
+
+    /* ==========================================================================
+       STRICT ZERO-LEAK CSS GRID ACCORDIONS (COMMON SCAMS & FAQ)
+       ========================================================================== */
+    .acc-item {
+      transition: transform 0.34s var(--spring), border-color 0.34s var(--spring), background 0.34s var(--spring), box-shadow 0.34s var(--spring);
+    }
+    .acc-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-strong);
+      background: var(--glass-bg-hover);
+    }
+    .acc-item.open {
+      border-color: var(--glass-border-strong);
+      box-shadow: var(--glass-highlight), 0 18px 40px -14px rgba(29, 78, 216, 0.18);
+    }
+
+    .acc-trigger {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .acc-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding: 0;
+      margin: 0;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .acc-item.open .acc-collapse {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .acc-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .acc-body {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .acc-body-indented {
+        padding: 0 1.25rem 1.25rem 4.25rem;
+      }
+    }
+
+    .acc-divider {
+      height: 1px;
+      background: var(--glass-border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .acc-plus-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--accent-blue);
+      transition: transform 0.34s var(--spring), background 0.3s ease, color 0.3s ease;
+    }
+    .acc-plus-btn svg { transition: transform 0.34s var(--spring); }
+    .acc-item.open .acc-plus-btn {
+      background: var(--pill-thumb);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #FFFFFF;
+    }
+    .acc-item.open .acc-plus-btn svg { transform: rotate(45deg); }
+
+    .acc-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+      background: rgba(29, 78, 216, 0.08);
+      border: 1px solid rgba(29, 78, 216, 0.18);
+    }
+    html[data-theme="dark"] .acc-icon-badge {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .acc-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(29, 78, 216, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(29, 78, 216, 0.22);
+    }
+
+    .acc-rule-callout {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(200, 30, 30, 0.08);
+      border: 1px solid rgba(200, 30, 30, 0.24);
+      color: var(--accent-red);
+    }
+
+    .faq-index-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: rgba(29, 78, 216, 0.09);
+      border: 1px solid rgba(29, 78, 216, 0.2);
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6-DIGIT OTP BOXES & PANIC MODE CHECKBOXES
+       ========================================================================== */
+    .otp-box {
+      width: 100%;
+      aspect-ratio: 1 / 1.12;
+      max-width: 54px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      border-radius: 16px;
+      background: var(--input-bg);
+      color: var(--text-primary);
+      border: 2px solid var(--input-border);
+      transition: border-color 0.2s ease, transform 0.22s var(--spring), box-shadow 0.2s ease;
+    }
+    .otp-box:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.18);
+    }
+    .otp-box.filled { border-color: var(--accent-teal); }
+    .otp-box.error-shake {
+      border-color: var(--accent-red);
+      animation: shake 0.36s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .panic-tactic-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      min-height: 64px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--input-border);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s var(--spring);
+    }
+    .panic-tactic-btn:hover { background: var(--glass-bg-hover); }
+    .panic-tactic-btn[aria-pressed="true"] {
+      background: #B91C1C;
+      border-color: #B91C1C;
+      color: #FFFFFF;
+    }
+    .panic-checkbox {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .panic-tactic-btn[aria-pressed="true"] .panic-checkbox {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      color: #B91C1C;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .ticker-track { animation: none !important; transform: none !important; }
+      .ticker-group[aria-hidden="true"] { display: none !important; }
+      .ticker-viewport { overflow-x: auto !important; -webkit-mask-image: none !important; mask-image: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Lively Animated Background + Interactive Liquid Particle Mesh -->
+  <div class="liquid-bg" aria-hidden="true">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+    <div class="liquid-orb orb-verdict"></div>
+  </div>
+  <canvas id="liquidCanvas" aria-hidden="true"></canvas>
+
+  <!-- ========================================================================
+       1. STICKY LIQUID GLASS NAVBAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+    <nav class="glass-strong max-w-7xl mx-auto rounded-full px-3.5 sm:px-5 py-2 flex items-center justify-between gap-2 sm:gap-3" aria-label="Main navigation">
+      <a href="#scanner" class="flex items-center gap-2.5 shrink-0">
+        <!-- HookBreak Shield-Break Logo -->
+        <span class="w-9 h-9 rounded-2xl btn-liquid-primary flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2-2 2 2 2-2"/>
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display font-bold text-base sm:text-lg">HookBreak</span>
+          <span class="inline-flex items-center gap-1 text-[10px] font-bold" style="color: var(--accent-teal);">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Break the scam hook
+          </span>
+        </span>
+      </a>
+
+      <div class="hidden xl:flex items-center gap-5 text-sm font-semibold" style="color: var(--text-secondary);">
+        <a href="#scanner" class="hover:opacity-75 transition-opacity">Scanner</a>
+        <a href="#govt-hub" class="hover:opacity-75 transition-opacity">Gov Alert Hub</a>
+        <a href="#scams" class="hover:opacity-75 transition-opacity">Scams</a>
+        <a href="#languages" class="hover:opacity-75 transition-opacity">Languages</a>
+        <a href="#faq" class="hover:opacity-75 transition-opacity">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Dark/Light Theme Toggle -->
+        <button id="themeToggle" type="button" class="glass rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center cursor-pointer hover:opacity-85" aria-label="Toggle Dark Liquid Glass and Warm Cream Glass">
+          <svg id="iconSun" class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4 sm:w-5 sm:h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Glowing Red Panic Mode Button -->
+        <button id="openPanicNavBtn" type="button" class="btn-liquid-panic rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer shrink-0">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+          <span class="hidden sm:inline">Panic Mode</span>
+          <span class="sm:hidden">Panic</span>
+        </button>
+
+        <!-- Log In / Sign Up Button (Logged Out) -->
+        <button id="navLoginBtn" type="button" class="glass rounded-full px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold cursor-pointer hover:opacity-85 whitespace-nowrap">
+          Log In / Sign Up
+        </button>
+
+        <!-- Verified User Profile Pill + Dropdown (Logged In) -->
+        <div id="navUserWrap" class="relative hidden">
+          <button id="navUserPill" type="button" class="glass rounded-full pl-1.5 pr-3 py-1 flex items-center gap-2 cursor-pointer hover:opacity-90" aria-expanded="false" aria-haspopup="true">
+            <span id="navUserAvatar" class="w-7 h-7 rounded-full btn-liquid-primary text-xs font-bold flex items-center justify-center text-white">AS</span>
+            <span id="navUserFirst" class="text-xs sm:text-sm font-bold hidden sm:inline">Aarav</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Dual-OTP Verified"></span>
+          </button>
+
+          <div id="navUserDropdown" class="hidden absolute right-0 mt-2.5 w-72 glass-strong rounded-3xl p-4 shadow-2xl z-50 border">
+            <div class="pb-3 mb-3 border-b" style="border-color: var(--glass-border-subtle);">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div id="ddFullName" class="font-display font-bold text-base truncate">Aarav Sharma</div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0" style="background: rgba(15, 118, 110, 0.14); color: var(--accent-teal);">
+                  Dual-OTP Verified
+                </span>
+              </div>
+              <div id="ddMobile" class="text-xs font-semibold" style="color: var(--text-secondary);"></div>
+              <div id="ddEmail" class="text-xs truncate" style="color: var(--text-muted);"></div>
+            </div>
+
+            <div class="space-y-2 mb-3">
+              <button id="ddOpenHistoryBtn" type="button" class="w-full glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs font-bold cursor-pointer hover:opacity-85">
+                <span>My Scan History</span>
+                <span id="ddScanCount" class="px-2 py-0.5 rounded-full text-[11px]" style="background: rgba(29, 78, 216, 0.12); color: var(--accent-blue);">0</span>
+              </button>
+              <div class="glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold">
+                <span style="color: var(--text-secondary);">Auto-Fill Gov Packet</span>
+                <span class="font-bold" style="color: var(--accent-teal);">Active</span>
+              </div>
+            </div>
+
+            <button id="ddLogoutBtn" type="button" class="w-full py-2.5 px-4 rounded-2xl text-xs font-bold cursor-pointer border" style="background: rgba(200, 30, 30, 0.08); border-color: rgba(200, 30, 30, 0.28); color: var(--accent-red);">
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       2. ZERO-WRAP SINGLE-ROW LIVE MULTILINGUAL ALERT TICKER
+       ======================================================================== -->
+  <div class="mt-3 px-3 sm:px-6">
+    <div class="ticker-bar max-w-7xl mx-auto" role="region" aria-label="Live multilingual scam alerts">
+      <div class="ticker-live-badge">
+        <span class="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true"></span>
+        <span>LIVE ALERTS</span>
+      </div>
+      <div class="ticker-viewport">
+        <div id="tickerTrack" class="ticker-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         3. HERO & INSTANT 19-LANGUAGE SCANNER
+         ====================================================================== -->
+    <section id="scanner" class="pt-9 sm:pt-14 pb-12 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto text-center">
+        <div id="heroProtectedBadge" class="hidden inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-bold mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="heroProtectedText">Protected as Aarav Sharma · Dual-OTP Verified</span>
+          <button id="heroOpenHistoryBtn" type="button" class="underline cursor-pointer bg-transparent border-0 p-0 font-bold" style="color: var(--accent-blue);">View Scan History →</button>
+        </div>
+
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-bold mb-4" style="color: var(--text-secondary);">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          100% Free Public Safety • 11 Indian &amp; 8 European Languages
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">
+          Break the <span class="text-fluid-blue">scam hook</span> before you pay.
+        </h1>
+        <p class="max-w-2xl mx-auto text-sm sm:text-lg mb-7" style="color: var(--text-secondary);">
+          Paste or speak what the caller is saying in any Indian or European language. HookBreak spots the scam in under 2 seconds, gives you a calm hang-up sentence, and connects you to your national helpline.
+        </p>
+
+        <!-- Sliding 3-Tab Switcher -->
+        <div class="flex justify-center mb-6">
+          <div id="heroTabs" class="segmented-track max-w-full overflow-x-auto" role="tablist" aria-label="Scanner mode">
+            <div id="heroThumb" class="segmented-thumb"></div>
+            <button type="button" role="tab" data-mode="message" aria-selected="true" class="segmented-btn">Check message / call</button>
+            <button type="button" role="tab" data-mode="number" aria-selected="false" class="segmented-btn">Check a number</button>
+            <button type="button" role="tab" data-mode="link" aria-selected="false" class="segmented-btn">Check a link</button>
+          </div>
+        </div>
+
+        <!-- Main Liquid Glass Scanner Box -->
+        <div class="glass-strong glass-sheen max-w-3xl mx-auto rounded-3xl p-4 sm:p-6 text-left">
+          <!-- Live Detected Language Pill + Voice Input -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full glass text-xs font-bold">
+              <span id="liveLangFlag">🇮🇳</span>
+              <span id="liveLangName">Indian English</span>
+              <span id="liveLangConf" style="color: var(--accent-blue);">Ready</span>
+              <span class="opacity-40">•</span>
+              <span id="liveLangHelpline" style="color: var(--accent-teal);">Helpline: 1930</span>
+            </div>
+
+            <div id="voiceControls" class="flex items-center gap-2">
+              <select id="voiceLangSelect" aria-label="Voice dictation language" class="glass rounded-full px-2.5 py-1 text-xs font-semibold outline-none cursor-pointer" style="color: var(--text-primary);">
+                <option value="en-IN">🇮🇳 English (en-IN)</option>
+                <option value="hi-IN">🇮🇳 हिन्दी (hi-IN)</option>
+                <option value="kn-IN">🇮🇳 ಕನ್ನಡ (kn-IN)</option>
+                <option value="ta-IN">🇮🇳 தமிழ் (ta-IN)</option>
+                <option value="te-IN">🇮🇳 తెలుగు (te-IN)</option>
+                <option value="gu-IN">🇮🇳 ગુજરાતી (gu-IN)</option>
+                <option value="bn-IN">🇮🇳 বাংলা (bn-IN)</option>
+                <option value="mr-IN">🇮🇳 मराठी (mr-IN)</option>
+                <option value="fr-FR">🇫🇷 Français (fr-FR)</option>
+                <option value="de-DE">🇩🇪 Deutsch (de-DE)</option>
+                <option value="es-ES">🇪🇸 Español (es-ES)</option>
+                <option value="nl-NL">🇳🇱 Nederlands (nl-NL)</option>
+                <option value="pl-PL">🇵🇱 Polski (pl-PL)</option>
+              </select>
+              <button id="voiceBtn" type="button" class="glass rounded-full px-3.5 py-1 text-xs font-bold flex items-center gap-1.5 cursor-pointer hover:opacity-85" aria-pressed="false">
+                <span id="voiceBtnLabel">🎤 Speak instead</span>
+                <span id="voiceEq" class="eq-bars hidden" aria-hidden="true">
+                  <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MODE 1: MESSAGE / CALL -->
+          <form id="messageForm" class="space-y-3">
+            <textarea id="messageInput" rows="3" maxlength="2000" placeholder="Type or paste what the caller said in Hindi, Hinglish, Kannada, Tamil, Telugu, Gujarati, Dutch, French, German, Spanish, English..." class="field-input w-full rounded-2xl p-3.5 text-sm sm:text-base resize-y"></textarea>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" class="btn-liquid-primary flex-1 py-3 px-6 rounded-2xl font-bold text-sm sm:text-base cursor-pointer">
+                Check This Call / Message
+              </button>
+              <button id="openPanicHeroBtn" type="button" class="btn-liquid-panic py-3 px-5 rounded-2xl font-bold text-sm cursor-pointer">
+                On a Call Right Now?
+              </button>
+              <button id="clearMsgBtn" type="button" class="glass py-3 px-4 rounded-2xl font-semibold text-sm cursor-pointer hover:opacity-85">
+                Clear
+              </button>
+            </div>
+          </form>
+
+          <!-- MODE 2: NUMBER -->
+          <form id="numberForm" class="hidden flex-col sm:flex-row gap-2.5">
+            <select id="countryCode" aria-label="Country code" class="field-input rounded-2xl px-3.5 py-3 text-sm font-bold cursor-pointer">
+              <option value="+91">🇮🇳 +91 (India)</option>
+              <option value="+31">🇳🇱 +31 (Netherlands)</option>
+              <option value="+49">🇩🇪 +49 (Germany)</option>
+              <option value="+33">🇫🇷 +33 (France)</option>
+              <option value="+34">🇪🇸 +34 (Spain)</option>
+              <option value="+39">🇮🇹 +39 (Italy)</option>
+              <option value="+351">🇵🇹 +351 (Portugal)</option>
+              <option value="+48">🇵🇱 +48 (Poland)</option>
+              <option value="+44">🇬🇧 +44 (UK)</option>
+            </select>
+            <input id="phoneInput" type="tel" inputmode="tel" placeholder="Enter phone number (e.g. 98102 44019)" class="field-input flex-1 rounded-2xl px-4 py-3 text-sm sm:text-base" />
+            <button type="submit" class="btn-liquid-primary py-3 px-6 rounded-2xl font-bold text-sm sm:text-base cursor-pointer shrink-0">
+              Check Number
+            </button>
+          </form>
+
+          <!-- MODE 3: LINK -->
+          <form id="linkForm" class="hidden flex-col sm:flex-row gap-2.5">
+            <input id="linkInput" type="text" placeholder="Paste suspicious URL (e.g. kyc-sbi-verify.xyz)" class="field-input flex-1 rounded-2xl px-4 py-3 text-sm sm:text-base" />
+            <button type="submit" class="btn-liquid-primary py-3 px-6 rounded-2xl font-bold text-sm sm:text-base cursor-pointer shrink-0">
+              Scan Link
+            </button>
+          </form>
+
+          <!-- QUICK DEMO CHIPS -->
+          <div class="mt-4 pt-3 border-t" style="border-color: var(--glass-border-subtle);">
+            <p class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">1-Click Live Multilingual Demos:</p>
+            <div id="quickChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- ANIMATED CIRCULAR RISK-GAUGE RESULT CARD -->
+        <div id="resultPanel" class="max-w-3xl mx-auto mt-6 text-left hidden" aria-live="polite"></div>
+
+        <!-- 4-METRIC PUBLIC SAFETY IMPACT STRIP -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-10 max-w-4xl mx-auto">
+          <div class="glass glass-sheen rounded-2xl p-4 text-center">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-fluid-blue">19 Langs</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">11 Indian &amp; 8 European</div>
+          </div>
+          <div class="glass glass-sheen rounded-2xl p-4 text-center">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-fluid-blue">&lt;0.2s</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">Instant local triage</div>
+          </div>
+          <div class="glass glass-sheen rounded-2xl p-4 text-center">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-fluid-blue">1930 / EU</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">Auto-matched helplines</div>
+          </div>
+          <div class="glass glass-sheen rounded-2xl p-4 text-center">
+            <div class="font-display font-bold text-2xl sm:text-3xl text-fluid-blue">100% Free</div>
+            <div class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">Zero pricing or ads</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. DIRECT GOVERNMENT OF INDIA ALERT HUB
+         ====================================================================== -->
+    <section id="govt-hub" class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-9">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold mb-3" style="background: rgba(15, 118, 110, 0.14); color: var(--accent-teal);">
+            🇮🇳 OFFICIAL REPORTING CHANNELS • 100% FREE PUBLIC SAFETY
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl md:text-5xl mb-3">
+            Direct <span class="text-fluid-blue">Government of India</span> Alert Hub
+          </h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            Report fraud calls, digital arrest threats, or financial losses directly to official Indian cyber authorities.
+          </p>
+        </div>
+
+        <!-- Golden Hour Banner -->
+        <div class="glass glass-sheen rounded-3xl p-5 sm:p-6 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border" style="background: rgba(180, 83, 9, 0.08); border-color: rgba(180, 83, 9, 0.3);">
+          <div class="flex items-start gap-3.5">
+            <span class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-xl" style="background: rgba(180, 83, 9, 0.16);">⏱</span>
+            <div>
+              <h3 class="font-display font-bold text-lg" style="color: var(--accent-amber);">Golden Hour Alert (First 60 Minutes)</h3>
+              <p class="text-sm" style="color: var(--text-secondary);">
+                If you already sent money, call <strong>1930</strong> within the first <strong>60 minutes</strong> to give banks and cyber police the highest chance to freeze the transfer.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a href="tel:1930" class="btn-liquid-panic rounded-full px-5 py-2.5 text-sm font-bold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+              Call 1930 (Cybercrime)
+            </a>
+            <a href="tel:112" class="glass rounded-full px-4 py-2.5 text-sm font-bold hover:opacity-85 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              Call 112 (Emergency)
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Official Portal Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="glass glass-sheen glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="acc-pill">MHA • Govt of India</span>
+                <span class="text-xs font-bold" style="color: var(--accent-teal);">24/7 Official Portal</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl mb-2">National Cyber Crime Reporting Portal</h3>
+              <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+                File an official complaint for financial fraud, digital arrest extortion, UPI/OTP theft, or fake CBI/police impersonation directly with I4C.
+              </p>
+            </div>
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="btn-liquid-primary rounded-2xl py-3.5 px-5 text-center font-bold text-sm">
+              Launch cybercrime.gov.in Directly ↗
+            </a>
+          </div>
+
+          <div class="glass glass-sheen glass-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="acc-pill">DoT • Sanchar Saathi</span>
+                <span class="text-xs font-bold" style="color: var(--accent-teal);">Chakshu Fraud Reporting</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl mb-2">Sanchar Saathi — Chakshu</h3>
+              <p class="text-sm leading-relaxed mb-6" style="color: var(--text-secondary);">
+                Report suspected fraud calls, phishing SMS, and fake WhatsApp numbers directly to the Department of Telecommunications (DoT) to get them disconnected.
+              </p>
+            </div>
+            <a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer" class="btn-liquid-emerald rounded-2xl py-3.5 px-5 text-center font-bold text-sm">
+              Report on Chakshu (sancharsaathi.gov.in) ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- HookBreak Incident Report Packet Builder -->
+        <div class="glass-strong rounded-3xl p-6 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="font-display font-bold text-xl">HookBreak Incident Report Packet Builder</h3>
+                <span id="autoFillAccountBadge" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: rgba(15, 118, 110, 0.14); color: var(--accent-teal);">
+                  Auto-filled from your verified HookBreak account
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+                Auto-populates from your latest scan and verified account. Copy in 1 click to paste into cybercrime.gov.in.
+              </p>
+            </div>
+            <button id="copyPacketBtn" type="button" class="btn-liquid-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+              1-Click Copy Packet
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
+            <div>
+              <label for="pktComplainantName" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Complainant Name</label>
+              <input id="pktComplainantName" type="text" placeholder="Your full name" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="pktComplainantMobile" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Complainant Mobile</label>
+              <input id="pktComplainantMobile" type="text" placeholder="+91 9876543210" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="pktComplainantEmail" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Complainant Email</label>
+              <input id="pktComplainantEmail" type="email" placeholder="you@example.com" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="pktScammerId" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Scammer Phone / UPI / URL</label>
+              <input id="pktScammerId" type="text" placeholder="e.g. +91 98102 44019 or URL" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="pktCategory" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Scam Category</label>
+              <input id="pktCategory" type="text" value="Suspected Scam Call" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label for="pktTime" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">Date &amp; Time</label>
+              <input id="pktTime" type="text" class="field-input w-full rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="pktSummary" class="block text-xs font-bold mb-1" style="color: var(--text-muted);">What Happened / Transcript</label>
+            <textarea id="pktSummary" rows="3" class="field-input w-full rounded-xl p-3 text-sm" placeholder="Describe what the caller demanded or click Send to Gov Alert Packet from any scan result."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. COMMON SCAMS ZERO-LEAK ACCORDION + DYNAMIC FLOATING VISUAL CARD
+         ====================================================================== -->
+    <section id="scams" class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-3.5" id="scamAccordion"></div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mb-3">
+            Common scams <span class="text-fluid-blue">broken by HookBreak</span>
+          </h2>
+          <p class="text-sm sm:text-base mb-5" style="color: var(--text-secondary);">
+            Tap any scam on the left to inspect its red flags and test a realistic script in the scanner.
+          </p>
+
+          <div id="scamVisualCard" class="glass glass-sheen rounded-3xl p-6 text-center transition-all duration-300">
+            <span id="scamVisBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold mb-4" style="background: rgba(200, 30, 30, 0.12); color: var(--accent-red);">
+              HIGH-RISK IMPERSONATION BLOCKED
+            </span>
+            <div class="flex justify-center my-2">
+              <div class="w-24 h-24 rounded-3xl glass flex items-center justify-center animate-float text-4xl" id="scamVisEmoji">🛡️</div>
+            </div>
+            <h3 id="scamVisTitle" class="font-display font-bold text-xl mt-3 mb-2">Digital Arrest Shield Active</h3>
+            <p id="scamVisDesc" class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);">
+              Flags fake police/CBI/ED/Europol video threats and gives you an instant 1930 / EU helpline escape.
+            </p>
+            <div class="glass rounded-2xl p-3 text-left text-xs" style="color: var(--text-secondary);">
+              <span class="font-bold block mb-1" style="color: var(--accent-blue);">Live Script Preview:</span>
+              <span id="scamVisScript">“Caller claims to be CBI Mumbai on WhatsApp video, says I am under digital arrest and must not tell my family.”</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. 19-LANGUAGE & NATIONAL HELPLINES DIRECTORY
+         ====================================================================== -->
+    <section id="languages" class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mb-3">
+            Trained <span class="text-fluid-blue">19 Languages &amp; National Helplines</span>
+          </h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            11 Indian languages (native scripts + Romanized Hinglish/Kanglish/Tanglish/Tenglish/Gujlish/Banglish) and 8 European languages with clickable national helplines.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+          <div id="langFilterTabs" class="segmented-track" role="tablist" aria-label="Filter languages">
+            <div id="langFilterThumb" class="segmented-thumb"></div>
+            <button type="button" role="tab" data-region="all" aria-selected="true" class="segmented-btn">All 19</button>
+            <button type="button" role="tab" data-region="india" aria-selected="false" class="segmented-btn">🇮🇳 Indian (11)</button>
+            <button type="button" role="tab" data-region="europe" aria-selected="false" class="segmented-btn">🇪🇺 European (8)</button>
+          </div>
+
+          <input id="langSearchInput" type="search" placeholder="Search language or helpline..." aria-label="Search languages" class="field-input rounded-full px-4 py-2.5 text-sm w-full sm:w-64" />
+        </div>
+
+        <div id="languageDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. ZERO-LEAK FAQ ACCORDION WITH SLIDING CATEGORY FILTER
+         ====================================================================== -->
+    <section id="faq" class="py-14 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-7">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl mb-2">
+            Frequently asked <span class="text-fluid-blue">questions</span>
+          </h2>
+          <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+            Plain-English answers about HookBreak privacy, Government of India reporting, and multilingual helplines.
+          </p>
+        </div>
+
+        <div class="flex justify-center mb-7">
+          <div id="faqFilterTabs" class="segmented-track max-w-full overflow-x-auto" role="tablist" aria-label="Filter FAQ topics">
+            <div id="faqFilterThumb" class="segmented-thumb"></div>
+            <button type="button" role="tab" data-cat="all" aria-selected="true" class="segmented-btn">All</button>
+            <button type="button" role="tab" data-cat="privacy" aria-selected="false" class="segmented-btn">Free &amp; Privacy</button>
+            <button type="button" role="tab" data-cat="gov" aria-selected="false" class="segmented-btn">Gov &amp; 1930</button>
+            <button type="button" role="tab" data-cat="lang" aria-selected="false" class="segmented-btn">Languages &amp; Voice</button>
+          </div>
+        </div>
+
+        <div id="faqList" class="space-y-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       10. CLEAN FOOTER WITH HOOKBREAK BRANDING & PRIVACY PLEDGE
+       ======================================================================== -->
+  <footer class="px-4 sm:px-6 pb-10 pt-4">
+    <div class="glass-strong max-w-7xl mx-auto rounded-[2rem] p-7 sm:p-9">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-6 border-b" style="border-color: var(--glass-border-subtle);">
+        <div>
+          <div class="font-display font-bold text-xl mb-1.5">HookBreak</div>
+          <p class="text-xs font-bold mb-2" style="color: var(--accent-teal);">Break the scam hook before you pay.</p>
+          <p class="text-sm" style="color: var(--text-secondary);">
+            100% free public-safety scam defense. Zero pricing, zero ads, and instant local triage.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base mb-2.5">Quick Links</h3>
+          <ul class="space-y-1.5 text-sm" style="color: var(--text-secondary);">
+            <li><a href="#scanner" class="hover:underline">19-Language Scanner</a></li>
+            <li><button type="button" id="footerPanicBtn" class="hover:underline cursor-pointer bg-transparent border-0 p-0 text-left font-semibold" style="color: var(--accent-red);">Open Panic Mode</button></li>
+            <li><button type="button" id="footerLoginBtn" class="hover:underline cursor-pointer bg-transparent border-0 p-0 text-left font-semibold" style="color: var(--accent-blue);">Log In / Sign Up (Dual-OTP)</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base mb-2.5">Official Helplines</h3>
+          <ul class="space-y-1.5 text-sm" style="color: var(--text-secondary);">
+            <li><a href="tel:1930" class="hover:underline">India Cyber Crime: <strong>1930</strong></a></li>
+            <li><a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="hover:underline">cybercrime.gov.in ↗</a></li>
+            <li><a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer" class="hover:underline">Sanchar Saathi (Chakshu) ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base mb-2.5">Privacy Pledge</h3>
+          <p class="text-sm" style="color: var(--text-secondary);">
+            HookBreak never logs, sells, or shares your calls, messages, or phone numbers. Not sure? Hang up first and call back on the official number.
+          </p>
+        </div>
+      </div>
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="color: var(--text-muted);">
+        <p>© 2026 HookBreak • Break the scam hook before you pay.</p>
+        <p>100% Free Public Safety • Nothing logged or sold</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       8. CONNECTED DUAL-CHANNEL SMS & EMAIL OTP AUTH MODAL
+       ======================================================================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="glass-strong glass-sheen w-full max-w-lg rounded-[2rem] p-6 sm:p-7 relative my-auto">
+      <button id="closeAuthModalBtn" type="button" class="glass rounded-full w-9 h-9 flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold" aria-label="Close login modal">✕</button>
+
+      <!-- STEP 1: SIGN UP / LOG IN FORMS -->
+      <div id="authFormsStep">
+        <div class="text-center mb-5">
+          <div class="w-11 h-11 mx-auto mb-2.5 rounded-2xl btn-liquid-primary flex items-center justify-center text-white font-bold">HB</div>
+          <h2 id="authModalTitle" class="font-display font-bold text-2xl sm:text-3xl mb-1">
+            Secure your <span class="text-fluid-blue">HookBreak</span>
+          </h2>
+          <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+            Passwordless access with simultaneous SMS &amp; Email OTP verification.
+          </p>
+        </div>
+
+        <div id="authModeTabs" class="segmented-track w-full grid grid-cols-2 mb-5" role="tablist" aria-label="Authentication mode">
+          <div id="authModeThumb" class="segmented-thumb" style="width: calc(50% - 5px);"></div>
+          <button type="button" role="tab" data-mode="signup" aria-selected="true" class="segmented-btn">Sign Up</button>
+          <button type="button" role="tab" data-mode="login" aria-selected="false" class="segmented-btn">Log In</button>
+        </div>
+
+        <div id="authInlineMsg" class="hidden mb-4 p-3 rounded-2xl text-xs sm:text-sm font-semibold border" role="alert" aria-live="polite"></div>
+
+        <!-- SIGN UP FORM -->
+        <form id="signupForm" class="space-y-3.5" novalidate>
+          <div>
+            <label for="suName" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Full Name</label>
+            <input id="suName" type="text" autocomplete="name" placeholder="e.g. Priya Nair" class="field-input w-full rounded-2xl px-4 py-2.5 text-sm" required />
+          </div>
+          <div>
+            <label for="suMobile" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Mobile Number</label>
+            <div class="flex gap-2">
+              <select id="suCode" aria-label="Country code" class="field-input rounded-2xl px-3 py-2.5 text-sm font-bold shrink-0 cursor-pointer">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+31">🇳🇱 +31</option>
+                <option value="+48">🇵🇱 +48</option>
+                <option value="+1">🇺🇸 +1</option>
+              </select>
+              <input id="suMobile" type="tel" inputmode="numeric" placeholder="9876543210" maxlength="15" class="field-input flex-1 min-w-0 rounded-2xl px-4 py-2.5 text-sm" required />
+            </div>
+          </div>
+          <div>
+            <label for="suEmail" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Email Address</label>
+            <input id="suEmail" type="email" autocomplete="email" placeholder="priya@example.com" class="field-input w-full rounded-2xl px-4 py-2.5 text-sm" required />
+          </div>
+          <button type="submit" class="btn-liquid-primary w-full py-3 px-6 rounded-2xl font-display font-bold text-sm sm:text-base cursor-pointer">
+            Send OTP to Mobile &amp; Email
+          </button>
+        </form>
+
+        <!-- LOG IN FORM -->
+        <form id="loginForm" class="hidden space-y-3.5" novalidate>
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl glass text-xs">
+            <span style="color: var(--text-secondary);">Test instant Dual-OTP login:</span>
+            <button id="fillDemoAccountBtn" type="button" class="font-bold underline cursor-pointer shrink-0 bg-transparent border-0 p-0" style="color: var(--accent-blue);">
+              Fill Demo Registered Account
+            </button>
+          </div>
+          <div>
+            <label for="liMobile" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Registered Mobile Number</label>
+            <div class="flex gap-2">
+              <select id="liCode" aria-label="Country code" class="field-input rounded-2xl px-3 py-2.5 text-sm font-bold shrink-0 cursor-pointer">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+31">🇳🇱 +31</option>
+                <option value="+48">🇵🇱 +48</option>
+                <option value="+1">🇺🇸 +1</option>
+              </select>
+              <input id="liMobile" type="tel" inputmode="numeric" placeholder="9876543210" maxlength="15" class="field-input flex-1 min-w-0 rounded-2xl px-4 py-2.5 text-sm" required />
+            </div>
+          </div>
+          <div>
+            <label for="liEmail" class="block text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--text-muted);">Registered Email Address</label>
+            <input id="liEmail" type="email" autocomplete="email" placeholder="aarav@hookbreak.in" class="field-input w-full rounded-2xl px-4 py-2.5 text-sm" required />
+          </div>
+          <button type="submit" class="btn-liquid-primary w-full py-3 px-6 rounded-2xl font-display font-bold text-sm sm:text-base cursor-pointer">
+            Send OTP to Registered Mobile &amp; Email
+          </button>
+        </form>
+      </div>
+
+      <!-- STEP 2: 6-DIGIT DUAL-CHANNEL OTP VERIFICATION -->
+      <div id="authOtpStep" class="hidden">
+        <div class="flex items-center justify-between gap-2 mb-4 pr-8">
+          <button id="otpBackBtn" type="button" class="glass rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer">← Edit details</button>
+          <span id="otpExpiryBadge" class="text-xs font-bold px-3 py-1 rounded-full glass" style="color: var(--accent-teal);">Expires in 05:00</span>
+        </div>
+
+        <div class="text-center mb-4">
+          <h3 class="font-display font-bold text-2xl mb-1">Enter 6-Digit OTP</h3>
+          <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Same verification code sent to both your mobile and email.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+          <div class="glass rounded-2xl px-3 py-2 flex items-center gap-2 text-xs">
+            <span aria-hidden="true">📱</span>
+            <div class="min-w-0">
+              <div class="font-bold" style="color: var(--text-muted);">SMS sent to</div>
+              <div id="maskedMobile" class="font-bold truncate"></div>
+            </div>
+          </div>
+          <div class="glass rounded-2xl px-3 py-2 flex items-center gap-2 text-xs">
+            <span aria-hidden="true">✉️</span>
+            <div class="min-w-0">
+              <div class="font-bold" style="color: var(--text-muted);">Email sent to</div>
+              <div id="maskedEmail" class="font-bold truncate"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="otpInlineMsg" class="hidden mb-3.5 p-3 rounded-2xl text-xs font-semibold border" role="alert" aria-live="polite"></div>
+
+        <form id="otpVerifyForm" novalidate>
+          <div class="flex items-center justify-center gap-2 mb-4" aria-label="6-digit OTP">
+            <input type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1" class="otp-box" data-idx="0" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" class="otp-box" data-idx="1" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" class="otp-box" data-idx="2" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" class="otp-box" data-idx="3" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" class="otp-box" data-idx="4" />
+            <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" class="otp-box" data-idx="5" />
+          </div>
+          <button type="submit" class="btn-liquid-primary w-full py-3 px-6 rounded-2xl font-display font-bold text-sm sm:text-base cursor-pointer">
+            Verify &amp; Continue
+          </button>
+        </form>
+
+        <div class="mt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+          <span id="attemptsText" style="color: var(--text-muted);">5 attempts remaining</span>
+          <button id="resendOtpBtn" type="button" disabled class="font-bold underline cursor-pointer bg-transparent border-0 p-0 disabled:opacity-50" style="color: var(--accent-blue);">
+            Resend OTP (60s)
+          </button>
+        </div>
+
+        <div class="mt-4 p-3 rounded-2xl border text-xs leading-relaxed flex items-start gap-2" style="background: rgba(180, 83, 9, 0.08); border-color: rgba(180, 83, 9, 0.25);">
+          <span aria-hidden="true">🛡️</span>
+          <p class="m-0"><strong>Anti-Scam Warning:</strong> Only enter this OTP on this page. HookBreak will NEVER call you to ask for this code.</p>
+        </div>
+
+        <!-- Collapsible Demo Delivery Preview (VM-HKBRK & security@hookbreak.in) -->
+        <div class="mt-4 glass rounded-2xl overflow-hidden border">
+          <button id="demoInboxToggle" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-bold cursor-pointer bg-transparent border-0" aria-expanded="true">
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Demo Delivery Preview (SMS &amp; Email)
+            </span>
+            <span id="demoInboxChevron">▾</span>
+          </button>
+          <div id="demoInboxBody" class="px-3.5 pb-3.5 space-y-2 border-t" style="border-color: var(--glass-border-subtle);">
+            <div class="glass rounded-xl p-2.5 mt-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold" style="color: var(--accent-blue);">📱 VM-HKBRK • SMS</span>
+                <button type="button" class="copy-otp-btn text-[11px] font-bold px-2.5 py-0.5 rounded-full glass cursor-pointer" style="color: var(--accent-teal);">Copy OTP</button>
+              </div>
+              <p id="simSmsText" class="m-0 leading-relaxed" style="color: var(--text-secondary);"></p>
+            </div>
+            <div class="glass rounded-xl p-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="font-bold" style="color: var(--accent-teal);">✉️ security@hookbreak.in • Email</span>
+                <button type="button" class="copy-otp-btn text-[11px] font-bold px-2.5 py-0.5 rounded-full glass cursor-pointer" style="color: var(--accent-blue);">Copy OTP</button>
+              </div>
+              <p id="simEmailText" class="m-0 leading-relaxed" style="color: var(--text-secondary);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PERSONAL SCAN HISTORY MODAL (UNLOCKED WHEN SIGNED IN)
+       ======================================================================== -->
+  <div id="historyModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto" style="background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="glass-strong w-full max-w-2xl rounded-[2rem] p-6 sm:p-7 relative my-auto">
+      <button id="closeHistoryModalBtn" type="button" class="glass rounded-full w-9 h-9 flex items-center justify-center absolute top-4 right-4 cursor-pointer font-bold" aria-label="Close scan history">✕</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pr-10">
+        <div>
+          <h2 id="historyModalTitle" class="font-display font-bold text-2xl">My HookBreak Scan History</h2>
+          <p class="text-xs" style="color: var(--text-muted);">Stored privately on this device for your verified account.</p>
+        </div>
+        <button id="clearHistoryBtn" type="button" class="glass rounded-full px-3.5 py-1.5 text-xs font-bold cursor-pointer" style="color: var(--accent-red);">Clear History</button>
+      </div>
+      <div id="historyModalList" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       9. FULL-SCREEN ACCESSIBLE PANIC MODE MODAL
+       ======================================================================== -->
+  <div id="panicModal" class="hidden fixed inset-0 z-[60] overflow-y-auto" style="background: var(--bg-base);" role="dialog" aria-modal="true" aria-labelledby="panicTitle">
+    <!-- Panic Screen 1: Checklist -->
+    <div id="panicScreen1" class="min-h-screen px-4 py-6 sm:py-10">
+      <div class="max-w-xl mx-auto">
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <span class="text-sm font-bold" style="color: var(--accent-red);">HookBreak • Panic Mode</span>
+          <button id="closePanicBtn" type="button" class="glass rounded-full px-4 py-2 text-sm font-bold cursor-pointer">✕ Close</button>
+        </div>
+
+        <h2 id="panicTitle" class="font-display font-bold text-3xl sm:text-4xl mb-2">On a call that is scaring you?</h2>
+        <p class="text-base mb-5" style="color: var(--text-secondary);">
+          Tap everything the caller is doing. Nothing leaves your phone.
+        </p>
+
+        <div id="panicTacticsList" class="space-y-3 mb-5" role="group" aria-label="What the caller is doing"></div>
+
+        <div class="mb-4">
+          <label for="panicTextInput" class="block text-sm font-bold mb-1.5">Or write what they said</label>
+          <textarea id="panicTextInput" rows="3" maxlength="2000" placeholder="Example: They say a parcel in my name has drugs and I must stay on video call..." class="field-input w-full rounded-2xl p-3.5 text-base"></textarea>
+          <button id="panicSpeakBtn" type="button" class="mt-2 glass rounded-xl px-4 py-2.5 text-sm font-bold cursor-pointer hidden">🎤 Speak instead</button>
+        </div>
+
+        <p id="panicValidationError" class="hidden mb-4 p-3.5 rounded-xl text-sm font-bold border" style="background: rgba(200, 30, 30, 0.1); border-color: rgba(200, 30, 30, 0.35); color: var(--accent-red);" role="alert"></p>
+
+        <button id="panicCheckBtn" type="button" class="btn-liquid-panic w-full min-h-[64px] rounded-2xl font-display font-bold text-xl cursor-pointer">
+          Check this call
+        </button>
+
+        <div class="text-center mt-4">
+          <button id="panicExampleBtn" type="button" class="underline font-bold text-sm cursor-pointer bg-transparent border-0" style="color: var(--accent-blue);">
+            Try an example
+          </button>
+        </div>
+
+        <p class="mt-6 pt-4 border-t text-sm" style="border-color: var(--glass-border-subtle); color: var(--text-secondary);">
+          Not sure? Hang up first. You can always call back on the official number.
+        </p>
+      </div>
+    </div>
+
+    <!-- Panic Screen 2: Full-Bleed Red / Amber Result -->
+    <div id="panicScreen2" class="hidden min-h-screen px-4 py-8 text-white" aria-live="assertive">
+      <div class="max-w-xl mx-auto">
+        <p class="p-3 rounded-xl font-bold text-sm mb-4" style="background: rgba(0,0,0,0.22);">
+          Take one breath. You have not lost anything yet.
+        </p>
+
+        <h2 id="panicGiantVerdict" tabindex="-1" class="font-display font-bold text-5xl sm:text-6xl tracking-tight mb-2">HANG UP</h2>
+        <p id="panicHeadline" class="text-xl sm:text-2xl font-bold mb-6"></p>
+
+        <div class="mb-5">
+          <h3 class="text-lg font-bold mb-2">Why</h3>
+          <ul id="panicWhyList" class="list-disc pl-5 space-y-1.5 text-base"></ul>
+        </div>
+
+        <div class="p-4 rounded-2xl border-2 border-white mb-5" style="background: rgba(0,0,0,0.25);">
+          <div class="text-sm font-bold mb-1">Say this, then hang up</div>
+          <p id="panicSayThis" class="text-xl font-bold m-0"></p>
+        </div>
+
+        <div class="mb-6">
+          <h3 class="text-lg font-bold mb-2">What to do now</h3>
+          <ol id="panicStepsList" class="list-decimal pl-5 space-y-1.5 text-base"></ol>
+        </div>
+
+        <div class="space-y-3 mb-5">
+          <a href="tel:1930" class="flex items-center justify-center w-full min-h-[60px] rounded-2xl bg-white text-slate-900 font-bold text-base no-underline">
+            Call cyber crime helpline 1930
+          </a>
+          <a id="panicWhatsAppBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full min-h-[60px] rounded-2xl border-2 border-white text-white font-bold text-base no-underline" style="background: rgba(0,0,0,0.25);">
+            Warn my family on WhatsApp
+          </a>
+          <button id="panicResetBtn" type="button" class="flex items-center justify-center w-full min-h-[56px] rounded-2xl border-2 border-white/80 text-white font-bold text-base bg-transparent cursor-pointer">
+            Check another call
+          </button>
+        </div>
+
+        <p class="p-3.5 rounded-xl text-sm leading-relaxed" style="background: rgba(0,0,0,0.22);">
+          If you already sent money, call 1930 right now. Reporting within the first hour gives the best chance to freeze it. You can also report at cybercrime.gov.in.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Never alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[100] glass-strong rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold shadow-xl translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5" role="status" aria-live="polite">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+    <span id="toastText">Done</span>
+  </div>
+
+  <!-- ========================================================================
+       COMPLETE APPLICATION SCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. LOCALSTORAGE KEYS & DEMO ACCOUNT (HOOKBREAK BRANDED)
+         ====================================================================== */
+      const KEYS = {
+        USERS: 'hookbreak_users',
+        SESSION: 'hookbreak_session',
+        HISTORY: 'hookbreak_history',
+        THEME: 'hookbreak_theme',
+      };
+
+      const DEMO_ACCOUNT = {
+        name: 'Aarav Sharma',
+        countryCode: '+91',
+        mobile: '9876543210',
+        email: 'aarav@hookbreak.in',
+        createdAt: new Date().toISOString(),
+      };
+
+      /* ======================================================================
+         2. 19-LANGUAGE DATABASE (11 INDIAN + 8 EUROPEAN)
+         ====================================================================== */
+      const LANGUAGES = [
+        { id: 'hi', region: 'india', flag: '🇮🇳', name: 'Hindi / Hinglish', native: 'हिन्दी', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Digital arrest & fake CBI video call', sample: 'Main CBI Mumbai se bol raha hoon, aap digital arrest mein hain, kisi ko mat batana aur RBI safe account mein paise transfer karo.', sayThis: 'Main abhi phone kaat raha hoon aur apne parivar se baat karunga.', scriptRe: /[\u0900-\u097F]/, wordsRe: /\b(aap|aapka|paise|khata|karo|mat|batana|bol|raha|hoon|kisi|parivar|bhejo|turant|band|ho\s+jayega)\b/i },
+        { id: 'kn', region: 'india', flag: '🇮🇳', name: 'Kannada / Kanglish', native: 'ಕನ್ನಡ', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'UPI refund QR & fake police call', sample: 'Nimma UPI refund barbeku andre QR code scan maadi mattu UPI PIN haaki, yaarigu helabedi.', sayThis: 'Naanu eega call cut maadta iddini, nanna family jote maatadtini.', scriptRe: /[\u0C80-\u0CFF]/, wordsRe: /\b(nimma|maadi|haaki|helabedi|yaarigu|barbeku|andre|naanu|eega|dundu|hana|kalsi)\b/i },
+        { id: 'ta', region: 'india', flag: '🇮🇳', name: 'Tamil / Tanglish', native: 'தமிழ்', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Parcel with drugs & TRAI SIM block', sample: 'Ungal peyaril drugs parcel vanthirukku, udane OTP sollunga illana SIM block aagidum.', sayThis: 'Naan ippo call cut panren, en family kitta pesuren.', scriptRe: /[\u0B80-\u0BFF]/, wordsRe: /\b(ungal|peyaril|udane|sollunga|illana|aagidum|panam|anuppunga|yaarukkum|sollatheenga)\b/i },
+        { id: 'te', region: 'india', flag: '🇮🇳', name: 'Telugu / Tenglish', native: 'తెలుగు', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake KYC expiry & AnyDesk app', sample: 'Mee bank KYC expire aindi, ventane AnyDesk install chesi OTP cheppandi.', sayThis: 'Nenu ippudu call cut chestunnanu, naa family tho maatladatanu.', scriptRe: /[\u0C00-\u0C7F]/, wordsRe: /\b(mee|ventane|cheppandi|chesi|dabbulu|pampandi|evariki|cheppakandi|aindi)\b/i },
+        { id: 'gu', region: 'india', flag: '🇮🇳', name: 'Gujarati / Gujlish', native: 'ગુજરાતી', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake customs parcel & safe account', sample: 'Tamara naam par customs parcel ma drugs malya che, koi ne kaheta nahi ane safe account ma paisa moklo.', sayThis: 'Hu atyare call mukuchhu ane mara parivar sathe vaat karish.', scriptRe: /[\u0A80-\u0AFF]/, wordsRe: /\b(tamara|malya|che|kaheta|nahi|moklo|paisa|atyare|khatu)\b/i },
+        { id: 'bn', region: 'india', flag: '🇮🇳', name: 'Bengali / Banglish', native: 'বাংলা', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake bank officer OTP theft', sample: 'Apnar bank account block hoye jabe, ekhuni OTP bolun ebong kauke janaben na.', sayThis: 'Ami ekhuni call katcchi ar amar paribarer sathe kotha bolbo.', scriptRe: /[\u0980-\u09FF]/, wordsRe: /\b(apnar|ekhuni|bolun|kauke|janaben|taka|pathan|hoye\s+jabe)\b/i },
+        { id: 'mr', region: 'india', flag: '🇮🇳', name: 'Marathi', native: 'मराठी', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Electricity bill & digital arrest', sample: 'तुमचे वीज बिल थकीत आहे, लगेच OTP सांगा नाहीतर कनेक्शन बंद होईल.', sayThis: 'मी आता कॉल कट करत आहे आणि माझ्या कुटुंबाशी बोलेन.', scriptRe: /[\u0900-\u097F]/, wordsRe: /\b(तुमचे|लगेच|सांगा|नाहीतर|पैसे|पाठवा|कुणालाही|tumche|lagech|sanga)\b/i },
+        { id: 'ml', region: 'india', flag: '🇮🇳', name: 'Malayalam', native: 'മലയാളം', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake courier & Mumbai police call', sample: 'നിങ്ങളുടെ പേരിൽ ഡ്രഗ്സ് പാഴ്സൽ പിടിച്ചു, ഉടനെ പണം അയക്കൂ.', sayThis: 'ഞാൻ ഇപ്പോൾ കോൾ കട്ട് ചെയ്യുകയാണ്, കുടുംബത്തോട് സംസാരിക്കും.', scriptRe: /[\u0D00-\u0D7F]/, wordsRe: /\b(ningalude|udane|panam|ayakkuka|otp\s+parayu)\b/i },
+        { id: 'pa', region: 'india', flag: '🇮🇳', name: 'Punjabi', native: 'ਪੰਜਾਬੀ', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake police & bail transfer scam', sample: 'ਤੁਹਾਡੇ ਨਾਮ ਤੇ ਪਾਰਸਲ ਵਿੱਚ ਡਰੱਗਜ਼ ਮਿਲੇ ਹਨ, ਤੁਰੰਤ ਪੈਸੇ ਭੇਜੋ.', sayThis: 'ਮੈਂ ਹੁਣੇ ਕਾਲ ਕੱਟ ਰਿਹਾ ਹਾਂ ਅਤੇ ਆਪਣੇ ਪਰਿਵਾਰ ਨਾਲ ਗੱਲ ਕਰਾਂਗਾ.', scriptRe: /[\u0A00-\u0A7F]/, wordsRe: /\b(tuhade|turant|paise|bhejo|kise\s+nu\s+na\s+dasso)\b/i },
+        { id: 'ur', region: 'india', flag: '🇮🇳', name: 'Urdu', native: 'اردو', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Fake bank KYC & OTP call', sample: 'آپ کا بینک اکاؤنٹ بند ہو جائے گا، فوراً او ٹی پی بتائیں.', sayThis: 'میں ابھی کال کاٹ رہا ہوں اور اپنے گھر والوں سے بات کروں گا.', scriptRe: /[\u0600-\u06FF]/, wordsRe: /\b(fauran|bataen|raqam|bhejen)\b/i },
+        { id: 'en-in', region: 'india', flag: '🇮🇳', name: 'Indian English', native: 'English (IN)', helpline: '1930', helplineLabel: 'India Cybercrime 1930', scamExample: 'Digital arrest & RBI safe account', sample: 'This is CBI Mumbai. A parcel with drugs in your Aadhaar name was seized. You are under digital arrest. Do not tell anyone and transfer funds to our RBI safe account.', sayThis: 'I am hanging up now and will check with my family.', scriptRe: null, wordsRe: /\b(aadhaar|trai|cbi|rbi|upi|kyc|digital\s*arrest|lakh|crore|rupees)\b/i },
+        { id: 'fr', region: 'europe', flag: '🇫🇷', name: 'French', native: 'Français', helpline: '0 805 805 817', helplineLabel: 'Info Escroqueries 0 805 805 817', scamExample: 'Faux conseiller bancaire & SMS code', sample: 'Bonjour, je suis votre conseiller bancaire. Donnez-moi vite le code SMS pour bloquer une fraude sur votre compte.', sayThis: 'Je raccroche maintenant et je rappelle ma banque sur son numéro officiel.', scriptRe: null, wordsRe: /\b(bonjour|conseiller|bancaire|compte|code\s+sms|virement|fraude|urgent|ne\s+dites\s+à\s+personne)\b/i },
+        { id: 'de', region: 'europe', flag: '🇩🇪', name: 'German', native: 'Deutsch', helpline: '110', helplineLabel: 'Polizei 110', scamExample: 'Schockanruf / Enkeltrick & TAN theft', sample: 'Hier spricht die Polizei. Ihr Konto ist unsicher, überweisen Sie das Geld sofort auf ein sicheres Konto und geben Sie mir die TAN.', sayThis: 'Ich lege jetzt auf und rufe die echte Polizei unter 110 an.', scriptRe: null, wordsRe: /\b(polizei|konto|überweisen|sofort|sicheres\s+konto|tan|enkeltrick|schockanruf|kaution)\b/i },
+        { id: 'es', region: 'europe', flag: '🇪🇸', name: 'Spanish', native: 'Español', helpline: '017', helplineLabel: 'INCIBE 017', scamExample: 'Fake bank SMS & Bizum/OTP theft', sample: 'Llamamos de su banco. Su cuenta será bloqueada en 10 minutos, envíe el código OTP ahora mismo.', sayThis: 'Voy a colgar ahora y llamaré al número oficial de mi banco.', scriptRe: null, wordsRe: /\b(banco|cuenta|bloqueada|código|envíe|ahora\s+mismo|policía|transferencia|urgente)\b/i },
+        { id: 'it', region: 'europe', flag: '🇮🇹', name: 'Italian', native: 'Italiano', helpline: '112', helplineLabel: 'Polizia Postale / 112', scamExample: 'Fake Carabinieri & bonifico istantaneo', sample: 'Siamo della banca, c’è un bonifico sospetto. Comunichi subito il codice OTP e non chiuda la chiamata.', sayThis: 'Riaggancio subito e chiamo il numero ufficiale della mia banca.', scriptRe: null, wordsRe: /\b(banca|bonifico|codice|subito|conto|polizia|carabinieri|chiamata)\b/i },
+        { id: 'pt', region: 'europe', flag: '🇵🇹', name: 'Portuguese', native: 'Português', helpline: '112', helplineLabel: 'PSP / 112', scamExample: 'MB WAY & fake bank verification', sample: 'Ligamos do seu banco. A sua conta será bloqueada, envie o código SMS agora para confirmar.', sayThis: 'Vou desligar agora e ligar para o número oficial do meu banco.', scriptRe: null, wordsRe: /\b(banco|conta|bloqueada|código|mb\s*way|agora|transferência|polícia)\b/i },
+        { id: 'nl', region: 'europe', flag: '🇳🇱', name: 'Dutch', native: 'Nederlands', helpline: '088-786 7372', helplineLabel: 'Fraudehelpdesk 088-786 7372', scamExample: 'Kluisrekening fake bank/police scam', sample: 'U spreekt met de bank. Maak uw spaargeld direct over naar een veilige kluisrekening en vertel niemand over dit gesprek.', sayThis: 'Ik hang nu op en bel zelf mijn bank via het officiële nummer.', scriptRe: null, wordsRe: /\b(kluisrekening|spaargeld|overmaken|veilige\s+rekening|bankmedewerker|vertel\s+niemand|politie|direct)\b/i },
+        { id: 'pl', region: 'europe', flag: '🇵🇱', name: 'Polish', native: 'Polski', helpline: '8080', helplineLabel: 'CERT Polska SMS 8080', scamExample: 'Fake BLIK code & police impersonation', sample: 'Dzwonię z banku, Twoje konto jest zagrożone. Podaj szybko kod BLIK i nie rozłączaj się.', sayThis: 'Rozłączam się teraz i sam zadzwonię na oficjalny numer banku.', scriptRe: null, wordsRe: /\b(blik|konto|banku|szybko|podaj\s+kod|policja|przelew|nie\s+rozłączaj)\b/i },
+        { id: 'en-gb', region: 'europe', flag: '🇬🇧', name: 'UK English', native: 'English (UK)', helpline: '159', helplineLabel: 'Stop Scams UK 159', scamExample: 'HMRC warrant & safe account transfer', sample: 'This is HMRC. There is an arrest warrant in your name. Move your balance to a safe account now or police will arrive.', sayThis: 'I am hanging up now and calling 159 to verify with my bank.', scriptRe: null, wordsRe: /\b(hmrc|natwest|barclays|hsbc|lloyds|sort\s+code|pounds|159)\b/i },
+      ];
+
+      /* ======================================================================
+         3. SHARED RULE ENGINE & LANGUAGE DETECTOR
+         ====================================================================== */
+      const PANIC_TACTICS = [
+        { id: 'digital_arrest', label: 'They say I am arrested or under "digital arrest"', weight: 3, re: /\b(digital\s*arrest|under\s*arrest|arrest\s*warrant|non[- ]?bailable|house\s*arrest|jail|kaution)\b/i, reason: '"Digital arrest" does not exist in Indian or European law.' },
+        { id: 'stay_on_call', label: 'They say stay on the call or video, do not hang up', weight: 2, re: /\b(stay\s+on\s+(the\s+)?(call|line|video)|do\s*n[o']?t\s+(hang\s*up|cut|disconnect)|keep\s+(your\s+)?(video|camera)\s+on|whatsapp\s+video|skype|nie\s+rozłączaj|non\s+chiuda)\b/i, reason: 'Real police never force you to stay on a phone or video call.' },
+        { id: 'keep_secret', label: 'They say do not tell anyone, keep this secret', weight: 3, re: /\b(do\s*n[o']?t\s+tell\s+anyone|keep\s+(this|it)\s+(a\s+)?secret|tell\s+no\s+one|lock\s+(the|your)\s+door|kisi\s+ko\s+mat\s+batana|yaarigu\s+helabedi|vertel\s+niemand|ne\s+dites\s+à\s+personne)\b/i, reason: 'Real officers never tell you to hide a call from your family.' },
+        { id: 'safe_account', label: 'They ask me to send money to "verify" or a "safe account"', weight: 3, re: /\b(safe\s+account|rbi\s+account|kluisrekening|sicheres\s+konto|verify\s+(your\s+)?(money|funds)|transfer\s+(your\s+)?(money|funds|savings)|upi\s+pin|scan\s+(a\s+|this\s+)?qr|collect\s+request|paise\s+transfer|pampandi|moklo)\b/i, reason: 'No police, court, or bank has a "safe account" or needs a PIN to send a refund.' },
+        { id: 'fake_authority', label: 'They claim to be police, CBI, ED, customs, TRAI or a court', weight: 2, re: /\b(police|cbi|enforcement\s+directorate|\bed\b|customs|trai|ncb|supreme\s+court|rbi|hmrc|polizei|politie|carabinieri|policja)\b/i, reason: 'Scammers often impersonate police, CBI, customs, TRAI, or tax offices.' },
+        { id: 'drug_parcel', label: 'They say a parcel in my name has drugs or illegal items', weight: 3, re: /\b(parcel|package|courier|fedex|dhl).{0,80}(drugs|mdma|illegal|passport|customs|seized|aadhaa?r)\b/i, reason: 'The "parcel with drugs in your name" story is a well-known scam.' },
+        { id: 'otp_or_app', label: 'They ask for OTP, PIN, Aadhaar or to install an app', weight: 3, re: /\b(otp|upi\s*pin|atm\s*pin|cvv|tan|blik|code\s+sms|código|anydesk|teamviewer|quicksupport|install\s+(an?\s+)?app|kyc\s+(expired|expiring|blocked|update))\b/i, reason: 'No real bank or official ever asks for your OTP, PIN, TAN, BLIK, or AnyDesk.' },
+        { id: 'threats_urgency', label: 'They are shouting, threatening, or giving me a short deadline', weight: 2, re: /\b(shout|threaten|within\s+\d+\s+(minutes?|mins?|hours?)|in\s+\d+\s+(minutes?|mins?)|right\s+now|immediately|turant|ventane|sofort|subito|szybko|blocked|frozen|suspended|money\s+laundering)\b/i, reason: 'Scammers shout and rush you so you cannot think calmly.' },
+      ];
+
+      function detectLanguage(text) {
+        const clean = (text || '').trim();
+        if (!clean) return { lang: LANGUAGES.find((l) => l.id === 'en-in'), confidence: 'Ready' };
+
+        for (const l of LANGUAGES) {
+          if (l.scriptRe && l.scriptRe.test(clean)) {
+            if (l.id === 'hi' && LANGUAGES.find((m) => m.id === 'mr').wordsRe.test(clean)) {
+              return { lang: LANGUAGES.find((m) => m.id === 'mr'), confidence: '98% Script' };
+            }
+            return { lang: l, confidence: '98% Script' };
+          }
+        }
+
+        let best = null;
+        let bestHits = 0;
+        for (const l of LANGUAGES) {
+          if (!l.wordsRe) continue;
+          const matches = clean.match(new RegExp(l.wordsRe.source, 'gi'));
+          const hits = matches ? matches.length : 0;
+          if (hits > bestHits) {
+            bestHits = hits;
+            best = l;
+          }
+        }
+        if (best && bestHits > 0) {
+          return { lang: best, confidence: `${Math.min(96, 72 + bestHits * 8)}% Match` };
+        }
+        return { lang: LANGUAGES.find((l) => l.id === 'en-in'), confidence: 'Auto English' };
+      }
+
+      function analyzeScamInput({ mode = 'message', text = '', tactics = [] }) {
+        const clean = (text || '').trim();
+        const detected = detectLanguage(clean);
+        let score = 0;
+        const reasons = [];
+        const matched = new Set();
+
+        if (mode === 'number') {
+          const digits = clean.replace(/\D/g, '');
+          if (/9810244019|8041211900|140\d{7}/.test(digits)) {
+            score = 8;
+            reasons.push('This number matches community-reported impersonation & telemarketing scam patterns.');
+            reasons.push('Multiple users flagged fake CBI / KYC threats from this caller.');
+          } else if (digits.length < 7) {
+            score = 1;
+            reasons.push('Short or incomplete number. Always verify on the official website or bank card.');
+          } else {
+            score = 2;
+            reasons.push('No confirmed scam reports yet, but scammers frequently spoof real numbers.');
+            reasons.push('Never share OTP, PIN, or transfer money on an incoming call.');
+          }
+        } else if (mode === 'link') {
+          if (/(kyc|sbi|hdfc|icici|trai|police|refund|verify|login|bank).*\.(xyz|top|tk|ml|click|info|vip|cc)/i.test(clean) || /http:\/\//i.test(clean)) {
+            score = 9;
+            reasons.push('Suspicious lookalike domain using a high-risk extension (.xyz / .top / .click).');
+            reasons.push('Official Indian banks and government portals never use .xyz or shortened links.');
+          } else if (/\.gov\.in\b/i.test(clean)) {
+            score = 0;
+            reasons.push('Uses an official .gov.in domain. Still verify the exact spelling before entering details.');
+          } else {
+            score = 2;
+            reasons.push('Unverified link. Do not enter banking credentials, OTP, or UPI PIN on unknown pages.');
+          }
+        } else {
+          const selectedSet = new Set(tactics);
+          for (const t of PANIC_TACTICS) {
+            const isTicked = selectedSet.has(t.id);
+            const isRegex = clean.length > 0 && t.re.test(clean);
+            if (isTicked || isRegex) {
+              score += t.weight;
+              matched.add(t.id);
+              reasons.push(t.reason);
+            }
+          }
+        }
+
+        const isScam = score >= 3;
+        const isSafe = mode === 'link' && score === 0;
+        const riskPct = isSafe ? 8 : isScam ? Math.min(99, 68 + score * 4) : Math.min(48, 22 + score * 10);
+        const verdict = isSafe ? 'safe' : isScam ? 'scam' : 'unclear';
+
+        return {
+          verdict,
+          riskPct,
+          lang: detected.lang,
+          confidence: detected.confidence,
+          headline:
+            verdict === 'scam'
+              ? 'High-risk scam detected. Hang up now.'
+              : verdict === 'safe'
+              ? 'Official domain format detected.'
+              : 'Pause and verify before you act.',
+          why: reasons.length > 0 ? reasons.slice(0, 3) : ['Real banks and offices never mind if you hang up and call back on their official number.'],
+          sayThis: detected.lang.sayThis,
+          nextSteps:
+            verdict === 'scam'
+              ? [
+                  'Cut the call immediately. Do not answer if they call back.',
+                  'Block the number on your phone and WhatsApp.',
+                  'Never share any OTP, PIN, TAN, BLIK, or install AnyDesk/TeamViewer.',
+                  `Call ${detected.lang.helplineLabel} if you shared any details or money.`,
+                ]
+              : [
+                  'Hang up first so you can think calmly.',
+                  'Call back using the official number printed on your card or official website.',
+                  'Ask a family member or trusted friend before sharing any information.',
+                ],
+        };
+      }
+
+      /* ======================================================================
+         4. TOAST & CLIPBOARD HELPERS (NEVER alert() OR confirm())
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        el.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+
+      function copyToClipboard(text, message) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(message);
+        } catch {
+          showToast('Could not copy automatically.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* ======================================================================
+         5. THEME TOGGLE & CURSOR-REACTIVE GLASS SHEEN
+         ====================================================================== */
+      const themeToggle = document.getElementById('themeToggle');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        iconSun.classList.toggle('hidden', theme === 'light');
+        iconMoon.classList.toggle('hidden', theme === 'dark');
+        try { localStorage.setItem(KEYS.THEME, theme); } catch {}
+      }
+
+      const savedTheme = (() => { try { return localStorage.getItem(KEYS.THEME); } catch { return null; } })();
+      applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+      themeToggle.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'light' ? 'dark' : 'light');
+      });
+
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.glass-sheen');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+
+      /* ======================================================================
+         6. SLIDING SEGMENTED PILL UTILITY
+         ====================================================================== */
+      function initSegmentedTabs(containerId, thumbId, onChange) {
+        const container = document.getElementById(containerId);
+        const thumb = document.getElementById(thumbId);
+        if (!container || !thumb) return;
+
+        function moveThumb(btn) {
+          if (!btn) return;
+          thumb.style.width = `${btn.offsetWidth}px`;
+          thumb.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+        }
+
+        const activeBtn = container.querySelector('[aria-selected="true"]');
+        requestAnimationFrame(() => moveThumb(activeBtn));
+
+        container.addEventListener('click', (e) => {
+          const btn = e.target.closest('[role="tab"]');
+          if (!btn) return;
+          container.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+          moveThumb(btn);
+          onChange(btn);
+        });
+
+        window.addEventListener('resize', () => {
+          moveThumb(container.querySelector('[aria-selected="true"]'));
+        });
+      }
+
+      /* ======================================================================
+         7. ZERO-WRAP LIVE MULTILINGUAL ALERT TICKER
+         ====================================================================== */
+      const TICKER_ALERTS = [
+        { cc: 'IN', ccClass: 'cc-in', lang: 'Hindi/EN', msg: 'Fake CBI "Digital Arrest" WhatsApp video calls', help: 'Dial 1930', sample: 'Main CBI Mumbai se bol raha hoon, aap digital arrest mein hain, kisi ko mat batana aur RBI safe account mein paise transfer karo.' },
+        { cc: 'IN', ccClass: 'cc-in', lang: 'Kannada/Tamil', msg: 'UPI QR & Refund collect traps — Never enter PIN to receive money', help: 'Dial 1930', sample: 'Nimma UPI refund barbeku andre QR code scan maadi mattu UPI PIN haaki, yaarigu helabedi.' },
+        { cc: 'IN', ccClass: 'cc-in', lang: 'Gujarati/Marathi', msg: 'Fake KYC expiry & SIM block SMS', help: 'Report on Chakshu', sample: 'Tamara naam par customs parcel ma drugs malya che, koi ne kaheta nahi ane safe account ma paisa moklo.' },
+        { cc: 'NL', ccClass: 'cc-nl', lang: 'Dutch', msg: '"Kluisrekening" fake police safe-account scam', help: 'Call 088-786 7372', sample: 'U spreekt met de bank. Maak uw spaargeld direct over naar een veilige kluisrekening en vertel niemand over dit gesprek.' },
+        { cc: 'DE', ccClass: 'cc-de', lang: 'German', msg: 'Schockanruf / Enkeltrick & TAN theft', help: 'Call Polizei 110', sample: 'Hier spricht die Polizei. Ihr Konto ist unsicher, überweisen Sie das Geld sofort auf ein sicheres Konto und geben Sie mir die TAN.' },
+        { cc: 'PL', ccClass: 'cc-pl', lang: 'Polish', msg: 'Fake BLIK code & parcel SMS', help: 'Forward to 8080', sample: 'Dzwonię z banku, Twoje konto jest zagrożone. Podaj szybko kod BLIK i nie rozłączaj się.' },
+        { cc: 'FR', ccClass: 'cc-fr', lang: 'French', msg: 'Faux conseiller bancaire & SMS code', help: 'Call 0 805 805 817', sample: 'Bonjour, je suis votre conseiller bancaire. Donnez-moi vite le code SMS pour bloquer une fraude sur votre compte.' },
+        { cc: 'ES', ccClass: 'cc-es', lang: 'Spanish', msg: 'Fake bank block SMS & OTP theft', help: 'Call INCIBE 017', sample: 'Llamamos de su banco. Su cuenta será bloqueada en 10 minutos, envíe el código OTP ahora mismo.' },
+      ];
+
+      function buildTickerGroup(isClone) {
+        const group = document.createElement('div');
+        group.className = 'ticker-group';
+        if (isClone) group.setAttribute('aria-hidden', 'true');
+
+        TICKER_ALERTS.forEach((a) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ticker-pill';
+          if (isClone) btn.tabIndex = -1;
+          btn.innerHTML = `
+            <span class="ticker-cc ${a.ccClass}">${a.cc}</span>
+            <span class="ticker-lang">${a.lang}</span>
+            <span class="ticker-dot">•</span>
+            <span class="ticker-msg">${a.msg}</span>
+            <span class="ticker-help">${a.help}</span>
+          `;
+          btn.addEventListener('click', () => runSampleInScanner('message', a.sample));
+          group.appendChild(btn);
+        });
+        return group;
+      }
+
+      const tickerTrack = document.getElementById('tickerTrack');
+      tickerTrack.appendChild(buildTickerGroup(false));
+      tickerTrack.appendChild(buildTickerGroup(true));
+
+      /* ======================================================================
+         8. HERO 3-TAB SCANNER, VOICE DICTATION & RESULT GAUGE
+         ====================================================================== */
+      const messageForm = document.getElementById('messageForm');
+      const numberForm = document.getElementById('numberForm');
+      const linkForm = document.getElementById('linkForm');
+      const messageInput = document.getElementById('messageInput');
+      const phoneInput = document.getElementById('phoneInput');
+      const linkInput = document.getElementById('linkInput');
+      const resultPanel = document.getElementById('resultPanel');
+
+      let activeScannerMode = 'message';
+      let latestScanData = null;
+
+      function switchScannerMode(mode) {
+        activeScannerMode = mode;
+        messageForm.classList.toggle('hidden', mode !== 'message');
+        numberForm.classList.toggle('hidden', mode !== 'number');
+        numberForm.classList.toggle('flex', mode === 'number');
+        linkForm.classList.toggle('hidden', mode !== 'link');
+        linkForm.classList.toggle('flex', mode === 'link');
+      }
+
+      initSegmentedTabs('heroTabs', 'heroThumb', (btn) => switchScannerMode(btn.dataset.mode));
+
+      function updateLiveLanguagePill(text) {
+        const { lang, confidence } = detectLanguage(text);
+        document.getElementById('liveLangFlag').textContent = lang.flag;
+        document.getElementById('liveLangName').textContent = lang.name;
+        document.getElementById('liveLangConf').textContent = confidence;
+        document.getElementById('liveLangHelpline').textContent = `Helpline: ${lang.helpline}`;
+      }
+
+      messageInput.addEventListener('input', () => updateLiveLanguagePill(messageInput.value));
+      document.getElementById('clearMsgBtn').addEventListener('click', () => {
+        messageInput.value = '';
+        updateLiveLanguagePill('');
+        resultPanel.classList.add('hidden');
+        document.body.classList.remove('verdict-scam', 'verdict-warn', 'verdict-safe');
+      });
+
+      function renderScanResult(inputVal, res) {
+        latestScanData = { inputVal, res };
+        document.body.classList.remove('verdict-scam', 'verdict-warn', 'verdict-safe');
+        document.body.classList.add(res.verdict === 'scam' ? 'verdict-scam' : res.verdict === 'safe' ? 'verdict-safe' : 'verdict-warn');
+
+        const strokeColor = res.verdict === 'scam' ? '#DC2626' : res.verdict === 'safe' ? '#059669' : '#D97706';
+        const badgeText = res.verdict === 'scam' ? 'HIGH-RISK SCAM' : res.verdict === 'safe' ? 'OFFICIAL FORMAT' : 'BE CAREFUL / UNCLEAR';
+        const r = 34;
+        const c = 2 * Math.PI * r;
+        const offset = c - (res.riskPct / 100) * c;
+
+        resultPanel.classList.remove('hidden');
+        resultPanel.innerHTML = '';
+
+        const card = document.createElement('div');
+        card.className = 'glass-strong rounded-3xl p-5 sm:p-6 border';
+        card.style.borderColor = strokeColor;
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 mb-5">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 84 84" aria-hidden="true">
+                <circle cx="42" cy="42" r="${r}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="8"></circle>
+                <circle cx="42" cy="42" r="${r}" fill="none" stroke="${strokeColor}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1);"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display font-bold text-xl">${res.riskPct}%</span>
+                <span class="text-[10px] font-bold uppercase opacity-75">Risk</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold text-white" style="background: ${strokeColor};">${badgeText}</span>
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold glass">${res.lang.flag} ${res.lang.name}</span>
+              </div>
+              <h3 class="font-display font-bold text-xl sm:text-2xl mb-1">${res.headline}</h3>
+              <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">Take one breath. HookBreak analyzed this locally in under 0.2s.</p>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="text-xs font-bold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Red Flags &amp; Why</div>
+            <ul class="list-disc pl-5 space-y-1 text-sm" id="resWhyList"></ul>
+          </div>
+
+          <div class="p-4 rounded-2xl glass mb-5 border" style="border-color: var(--glass-border-strong);">
+            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent-blue);">Say this, then hang up (${res.lang.name})</div>
+            <p class="font-display font-bold text-base sm:text-lg m-0" id="resSayThis"></p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <a href="tel:${res.lang.helpline.replace(/\s+/g, '')}" class="btn-liquid-panic rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold no-underline">
+              Call ${res.lang.helplineLabel}
+            </a>
+            <button id="sendToPacketBtn" type="button" class="btn-liquid-primary rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer">
+              Send to Gov Alert Packet
+            </button>
+          </div>
+        `;
+
+        const ul = card.querySelector('#resWhyList');
+        res.why.forEach((w) => {
+          const li = document.createElement('li');
+          li.textContent = w;
+          ul.appendChild(li);
+        });
+        card.querySelector('#resSayThis').textContent = `“${res.sayThis}”`;
+
+        card.querySelector('#sendToPacketBtn').addEventListener('click', () => {
+          populateGovPacket(inputVal, res);
+          document.getElementById('govt-hub').scrollIntoView({ behavior: 'smooth' });
+          showToast('Gov Alert Packet populated with this scan.');
+        });
+
+        resultPanel.appendChild(card);
+
+        // Auto-save to personal Scan History if logged in
+        const session = getActiveSession();
+        if (session) {
+          saveScanToHistory(session.email, {
+            id: Date.now(),
+            date: new Date().toLocaleString(),
+            mode: activeScannerMode,
+            input: inputVal.slice(0, 140),
+            verdict: res.verdict,
+            riskPct: res.riskPct,
+            lang: res.lang.name,
+            helpline: res.lang.helpline,
+          });
+          refreshHistoryUI();
+        }
+      }
+
+      messageForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = messageInput.value.trim();
+        if (!val) { showToast('Please type or speak what the caller said.'); return; }
+        renderScanResult(val, analyzeScamInput({ mode: 'message', text: val }));
+      });
+
+      numberForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = `${document.getElementById('countryCode').value} ${phoneInput.value.trim()}`.trim();
+        if (!phoneInput.value.trim()) { showToast('Please enter a phone number.'); return; }
+        renderScanResult(val, analyzeScamInput({ mode: 'number', text: val }));
+      });
+
+      linkForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = linkInput.value.trim();
+        if (!val) { showToast('Please paste a link to scan.'); return; }
+        renderScanResult(val, analyzeScamInput({ mode: 'link', text: val }));
+      });
+
+      function runSampleInScanner(mode, value) {
+        const tabBtn = document.querySelector(`#heroTabs [data-mode="${mode}"]`);
+        if (tabBtn) tabBtn.click();
+        if (mode === 'message') {
+          messageInput.value = value;
+          updateLiveLanguagePill(value);
+          renderScanResult(value, analyzeScamInput({ mode: 'message', text: value }));
+        } else if (mode === 'number') {
+          phoneInput.value = value.replace(/^\+91\s*/, '');
+          renderScanResult(value, analyzeScamInput({ mode: 'number', text: value }));
+        } else if (mode === 'link') {
+          linkInput.value = value;
+          renderScanResult(value, analyzeScamInput({ mode: 'link', text: value }));
+        }
+        document.getElementById('scanner').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Quick Demo Chips
+      const QUICK_DEMOS = [
+        { label: '🇮🇳 Digital Arrest (Hindi/EN)', mode: 'message', value: 'Main CBI Mumbai se bol raha hoon, aap digital arrest mein hain, kisi ko mat batana aur RBI safe account mein paise transfer karo.' },
+        { label: '🇮🇳 UPI Refund (Kannada)', mode: 'message', value: 'Nimma UPI refund barbeku andre QR code scan maadi mattu UPI PIN haaki, yaarigu helabedi.' },
+        { label: '📞 Fake CBI +91 98102 44019', mode: 'number', value: '+91 98102 44019' },
+        { label: '🔗 kyc-sbi-verify.xyz', mode: 'link', value: 'https://kyc-sbi-verify.xyz/update' },
+        { label: '🇳🇱 Dutch Kluisrekening', mode: 'message', value: 'U spreekt met de bank. Maak uw spaargeld direct over naar een veilige kluisrekening en vertel niemand over dit gesprek.' },
+        { label: '🇩🇪 German Enkeltrick', mode: 'message', value: 'Hier spricht die Polizei. Ihr Konto ist unsicher, überweisen Sie das Geld sofort auf ein sicheres Konto und geben Sie mir die TAN.' },
+      ];
+
+      const quickChips = document.getElementById('quickChips');
+      QUICK_DEMOS.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'glass rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer hover:opacity-85';
+        b.textContent = d.label;
+        b.addEventListener('click', () => runSampleInScanner(d.mode, d.value));
+        quickChips.appendChild(b);
+      });
+
+      // Web Speech API Voice Dictation
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const voiceBtn = document.getElementById('voiceBtn');
+      const voiceEq = document.getElementById('voiceEq');
+      const voiceBtnLabel = document.getElementById('voiceBtnLabel');
+      const voiceLangSelect = document.getElementById('voiceLangSelect');
+      let recognition = null;
+      let isListening = false;
+
+      if (!SpeechRec) {
+        document.getElementById('voiceControls').classList.add('hidden');
+      } else {
+        voiceBtn.addEventListener('click', () => {
+          if (isListening && recognition) {
+            recognition.stop();
+            return;
+          }
+          try {
+            recognition = new SpeechRec();
+            recognition.lang = voiceLangSelect.value;
+            recognition.continuous = true;
+            recognition.interimResults = false;
+            recognition.onresult = (event) => {
+              let spoken = '';
+              for (let i = event.resultIndex; i < event.results.length; i += 1) {
+                if (event.results[i].isFinal) spoken += `${event.results[i][0].transcript} `;
+              }
+              if (spoken.trim()) {
+                messageInput.value = `${messageInput.value.trim()} ${spoken.trim()}`.trim();
+                updateLiveLanguagePill(messageInput.value);
+              }
+            };
+            recognition.onend = () => {
+              isListening = false;
+              voiceBtn.setAttribute('aria-pressed', 'false');
+              voiceBtnLabel.textContent = '🎤 Speak instead';
+              voiceEq.classList.add('hidden');
+            };
+            recognition.start();
+            isListening = true;
+            voiceBtn.setAttribute('aria-pressed', 'true');
+            voiceBtnLabel.textContent = 'Listening...';
+            voiceEq.classList.remove('hidden');
+          } catch {
+            showToast('Microphone permission denied or unavailable.');
+          }
+        });
+      }
+
+      /* ======================================================================
+         9. DIRECT GOVERNMENT OF INDIA ALERT HUB PACKET BUILDER
+         ====================================================================== */
+      document.getElementById('pktTime').value = new Date().toLocaleString();
+
+      function populateGovPacket(inputVal, res) {
+        document.getElementById('pktTime').value = new Date().toLocaleString();
+        if (activeScannerMode === 'number' || activeScannerMode === 'link') {
+          document.getElementById('pktScammerId').value = inputVal;
+        }
+        document.getElementById('pktCategory').value = res.verdict === 'scam' ? `High-Risk Scam (${res.lang.name})` : 'Suspected Scam Call';
+        document.getElementById('pktSummary').value = `${inputVal}\n\nHookBreak Assessment: ${res.headline} (${res.riskPct}% risk). Red flags: ${res.why.join(' ')}`;
+      }
+
+      document.getElementById('copyPacketBtn').addEventListener('click', () => {
+        const packet = [
+          '=== HOOKBREAK INCIDENT REPORT PACKET ===',
+          `Date & Time: ${document.getElementById('pktTime').value || new Date().toLocaleString()}`,
+          `Complainant Name: ${document.getElementById('pktComplainantName').value || 'Not provided'}`,
+          `Complainant Mobile: ${document.getElementById('pktComplainantMobile').value || 'Not provided'}`,
+          `Complainant Email: ${document.getElementById('pktComplainantEmail').value || 'Not provided'}`,
+          `Scammer Phone / UPI / URL: ${document.getElementById('pktScammerId').value || 'Not provided'}`,
+          `Category: ${document.getElementById('pktCategory').value || 'Suspected Scam'}`,
+          `Incident Summary:\n${document.getElementById('pktSummary').value || 'No details entered.'}`,
+          'Official Portals: https://cybercrime.gov.in | Helpline: 1930 | Chakshu: https://sancharsaathi.gov.in/sfc/',
+        ].join('\n');
+        copyToClipboard(packet, 'HookBreak Incident Report Packet copied! Ready to paste on cybercrime.gov.in.');
+      });
+
+      /* ======================================================================
+         10. COMMON SCAMS ZERO-LEAK ACCORDION + FLOATING VISUAL CARD
+         ====================================================================== */
+      const COMMON_SCAMS = [
+        {
+          icon: '⚖️',
+          title: 'Digital Arrest & Fake Police / CBI Video Calls',
+          pill: 'CRITICAL • INDIA',
+          desc: 'Scammers wear fake uniforms on WhatsApp or Skype video, claim an arrest warrant is issued in your name, and order you to stay on camera without telling family.',
+          redFlag: '"Digital arrest" does NOT exist in Indian law. Police never interrogate or arrest on video.',
+          visBadge: 'HIGH-RISK IMPERSONATION BLOCKED',
+          visTitle: 'Digital Arrest Shield Active',
+          visDesc: 'Flags fake police/CBI/ED video threats and gives you an instant 1930 escape.',
+          sample: 'This is CBI Mumbai. A parcel with drugs in your Aadhaar name was seized. You are under digital arrest. Do not tell anyone.',
+        },
+        {
+          icon: '🏦',
+          title: '"Safe Account" / Kluisrekening Money Transfers',
+          pill: 'HIGH RISK • IN & EU',
+          desc: 'Whether called an "RBI safe account" in India or a "kluisrekening" in Europe, callers claim your savings are at risk and tell you to transfer funds to "verify" or protect them.',
+          redFlag: 'No bank, court, or police officer ever asks you to move money to a "safe account".',
+          visBadge: 'SAFE-ACCOUNT TRAP BLOCKED',
+          visTitle: 'Zero-Transfer Protection',
+          visDesc: 'Catches RBI safe-account, kluisrekening, and sicheres Konto transfer demands instantly.',
+          sample: 'U spreekt met de bank. Maak uw spaargeld direct over naar een veilige kluisrekening en vertel niemand over dit gesprek.',
+        },
+        {
+          icon: '📦',
+          title: 'Parcel with Drugs / Customs Seizure Story',
+          pill: 'COMMON • INDIA',
+          desc: 'Fake FedEx, DHL, or Customs callers claim a package linked to your Aadhaar contains drugs or fake passports, then "transfer" you to fake Mumbai or Delhi Police.',
+          redFlag: 'Couriers and Customs never settle criminal cases over phone calls or UPI.',
+          visBadge: 'COURIER SCAM DETECTED',
+          visTitle: 'Fake Customs Call Neutralized',
+          visDesc: 'Recognizes FedEx/DHL/Customs drug-parcel scripts in 11 Indian languages.',
+          sample: 'FedEx caller says a parcel with my Aadhaar number has drugs and fake passports and transferred me to Mumbai police.',
+        },
+        {
+          icon: '🔐',
+          title: 'OTP / TAN / BLIK Theft & AnyDesk Remote Access',
+          pill: 'CRITICAL • GLOBAL',
+          desc: 'Callers pretending to be bank support ask for your 6-digit OTP, TAN, BLIK code, or tell you to install AnyDesk or TeamViewer to "cancel a fraudulent transaction".',
+          redFlag: 'Sharing an OTP or installing AnyDesk gives scammers full control of your bank account.',
+          visBadge: 'REMOTE ACCESS TRAP BLOCKED',
+          visTitle: 'OTP & Screen-Share Shield',
+          visDesc: 'Blocks AnyDesk, TeamViewer, QuickSupport, OTP, TAN, and BLIK theft scripts.',
+          sample: 'Caller says my bank KYC expired today and asked me to install AnyDesk and share the 6-digit OTP.',
+        },
+        {
+          icon: '📲',
+          title: 'UPI Refund & QR Code Collect Traps',
+          pill: 'HIGH RISK • INDIA',
+          desc: 'Fake buyers or customer-care agents send a QR code or UPI collect request and tell you to enter your UPI PIN to "receive" a refund or cashback.',
+          redFlag: 'You NEVER enter a UPI PIN or scan a QR code to receive money. PIN only sends money OUT.',
+          visBadge: 'UPI PIN TRAP BLOCKED',
+          visTitle: 'Refund Collect Guard',
+          visDesc: 'Spots QR-to-receive and UPI refund PIN traps in English, Hindi, Kannada, and Tamil.',
+          sample: 'Nimma UPI refund barbeku andre QR code scan maadi mattu UPI PIN haaki, yaarigu helabedi.',
+        },
+        {
+          icon: '📶',
+          title: 'Fake KYC Expiry & SIM Block Threats',
+          pill: 'URGENCY • INDIA',
+          desc: 'Urgent calls or SMS claiming your bank KYC, electricity, or SIM card (TRAI) will be disconnected in 10 minutes unless you click a .xyz link or call a fake number.',
+          redFlag: 'Scammers manufacture a 10-minute deadline so you panic and skip checking.',
+          visBadge: 'PHISHING URGENCY BLOCKED',
+          visTitle: 'KYC & TRAI Threat Filter',
+          visDesc: 'Detects fake TRAI SIM-block threats and lookalike .xyz banking links.',
+          sample: 'https://kyc-sbi-verify.xyz/update',
+          sampleMode: 'link',
+        },
+      ];
+
+      const scamAccordion = document.getElementById('scamAccordion');
+      COMMON_SCAMS.forEach((scam, idx) => {
+        const item = document.createElement('div');
+        item.className = `acc-item glass glass-sheen rounded-3xl ${idx === 0 ? 'open' : ''}`;
+        const panelId = `scam-panel-${idx}`;
+        item.innerHTML = `
+          <button type="button" class="acc-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="${panelId}">
+            <span class="flex items-center gap-3.5 min-w-0">
+              <span class="acc-icon-badge" aria-hidden="true">${scam.icon}</span>
+              <span class="min-w-0">
+                <span class="acc-pill mb-1">${scam.pill}</span>
+                <span class="block font-display font-bold text-base sm:text-lg leading-snug">${scam.title}</span>
+              </span>
+            </span>
+            <span class="acc-plus-btn" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </button>
+          <div id="${panelId}" class="acc-collapse">
+            <div class="acc-collapse-inner">
+              <div class="acc-body acc-body-indented">
+                <div class="acc-divider"></div>
+                <p class="text-sm leading-relaxed mb-3" style="color: var(--text-secondary);">${scam.desc}</p>
+                <div class="acc-rule-callout mb-3.5">🚩 Red Flag: ${scam.redFlag}</div>
+                <button type="button" class="try-scam-btn btn-liquid-primary rounded-full px-4 py-2 text-xs font-bold cursor-pointer">
+                  Try this in Scanner →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const trigger = item.querySelector('.acc-trigger');
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          scamAccordion.querySelectorAll('.acc-item').forEach((el) => {
+            el.classList.remove('open');
+            el.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            trigger.setAttribute('aria-expanded', 'true');
+            document.getElementById('scamVisBadge').textContent = scam.visBadge;
+            document.getElementById('scamVisEmoji').textContent = scam.icon;
+            document.getElementById('scamVisTitle').textContent = scam.visTitle;
+            document.getElementById('scamVisDesc').textContent = scam.visDesc;
+            document.getElementById('scamVisScript').textContent = `“${scam.sample}”`;
+          }
+        });
+
+        item.querySelector('.try-scam-btn').addEventListener('click', () => {
+          runSampleInScanner(scam.sampleMode || 'message', scam.sample);
+        });
+
+        scamAccordion.appendChild(item);
+      });
+
+      /* ======================================================================
+         11. 19-LANGUAGE & NATIONAL HELPLINES DIRECTORY
+         ====================================================================== */
+      const langGrid = document.getElementById('languageDirectoryGrid');
+      const langSearchInput = document.getElementById('langSearchInput');
+      let currentLangRegion = 'all';
+
+      function renderLanguageDirectory() {
+        const q = (langSearchInput.value || '').trim().toLowerCase();
+        langGrid.innerHTML = '';
+        const filtered = LANGUAGES.filter((l) => {
+          const regionOk = currentLangRegion === 'all' || l.region === currentLangRegion;
+          const searchOk = !q || `${l.name} ${l.native} ${l.helpline} ${l.scamExample}`.toLowerCase().includes(q);
+          return regionOk && searchOk;
+        });
+
+        filtered.forEach((l) => {
+          const card = document.createElement('div');
+          card.className = 'glass glass-sheen glass-hover rounded-3xl p-5 flex flex-col justify-between gap-3';
+          card.innerHTML = `
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="font-display font-bold text-lg">${l.flag} ${l.name}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full glass">${l.native}</span>
+              </div>
+              <p class="text-xs mb-3" style="color: var(--text-secondary);">Common local scam: <strong>${l.scamExample}</strong></p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--glass-border-subtle);">
+              <a href="tel:${l.helpline.replace(/\s+/g, '')}" class="text-xs font-bold underline" style="color: var(--accent-teal);">📞 ${l.helpline}</a>
+              <button type="button" class="test-lang-btn glass rounded-full px-3 py-1 text-xs font-bold cursor-pointer hover:opacity-85" style="color: var(--accent-blue);">Test Sample →</button>
+            </div>
+          `;
+          card.querySelector('.test-lang-btn').addEventListener('click', () => runSampleInScanner('message', l.sample));
+          langGrid.appendChild(card);
+        });
+      }
+
+      initSegmentedTabs('langFilterTabs', 'langFilterThumb', (btn) => {
+        currentLangRegion = btn.dataset.region;
+        renderLanguageDirectory();
+      });
+      langSearchInput.addEventListener('input', renderLanguageDirectory);
+      renderLanguageDirectory();
+
+      /* ======================================================================
+         12. ZERO-LEAK FAQ ACCORDION WITH SLIDING CATEGORY FILTER
+         ====================================================================== */
+      const FAQS = [
+        { num: '01', cat: 'privacy', pill: 'Free & Privacy', q: 'Is HookBreak really 100% free with no pricing?', a: 'Yes. HookBreak is a 100% free public-safety tool with zero paid plans, zero ads, and zero subscriptions.' },
+        { num: '02', cat: 'privacy', pill: 'Free & Privacy', q: 'Does HookBreak store or log the calls and messages I check?', a: 'No. All 19-language detection and scam scoring runs locally inside your browser. Nothing is logged, sold, or shared.' },
+        { num: '03', cat: 'gov', pill: 'Gov & 1930', q: 'How do I directly alert the Government of India?', a: 'Use the Direct Government of India Alert Hub above: click 1-Click Copy Packet, then launch cybercrime.gov.in or Sanchar Saathi (Chakshu) directly, or call 1930.' },
+        { num: '04', cat: 'gov', pill: 'Gov & 1930', q: 'Does "digital arrest" exist in Indian law?', a: 'No. Police, CBI, ED, TRAI, RBI, and courts never arrest, interrogate, or monitor anyone over a phone or video call.' },
+        { num: '05', cat: 'gov', pill: 'Gov & 1930', q: 'What is the Golden Hour rule?', a: 'If you already transferred money to a scammer, calling 1930 within the first 60 minutes gives banks and cyber police the highest chance to freeze the funds.' },
+        { num: '06', cat: 'lang', pill: 'Languages & Voice', q: 'Which languages does HookBreak support?', a: 'HookBreak supports 11 Indian languages (Hindi/Hinglish, Kannada/Kanglish, Tamil/Tanglish, Telugu/Tenglish, Gujarati/Gujlish, Bengali/Banglish, Marathi, Malayalam, Punjabi, Urdu, Indian English) and 8 European languages (French, German, Spanish, Italian, Portuguese, Dutch, Polish, UK English).' },
+        { num: '07', cat: 'lang', pill: 'Languages & Voice', q: 'Can I speak instead of typing during a scary call?', a: 'Yes. Tap "Speak instead" in the HookBreak scanner or Panic Mode and select your language to dictate what the caller is saying.' },
+        { num: '08', cat: 'lang', pill: 'Languages & Voice', q: 'What happens if a European language scam is detected?', a: 'HookBreak automatically displays the matching national helpline (such as 0 805 805 817 in France, 110 in Germany, 017 in Spain, 088-786 7372 in the Netherlands, 8080 in Poland, or 159 in the UK) along with a localized hang-up sentence.' },
+      ];
+
+      const faqList = document.getElementById('faqList');
+      let currentFaqCat = 'all';
+
+      function renderFaqs() {
+        faqList.innerHTML = '';
+        const list = FAQS.filter((f) => currentFaqCat === 'all' || f.cat === currentFaqCat);
+        list.forEach((f, idx) => {
+          const item = document.createElement('div');
+          item.className = `acc-item glass glass-sheen rounded-3xl ${idx === 0 ? 'open' : ''}`;
+          const panelId = `faq-panel-${f.num}`;
+          item.innerHTML = `
+            <button type="button" class="acc-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="${panelId}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="faq-index-badge">${f.num}</span>
+                <span class="min-w-0">
+                  <span class="acc-pill mb-1">${f.pill}</span>
+                  <span class="block font-display font-bold text-base sm:text-lg leading-snug">${f.q}</span>
+                </span>
+              </span>
+              <span class="acc-plus-btn" aria-hidden="true">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </button>
+            <div id="${panelId}" class="acc-collapse">
+              <div class="acc-collapse-inner">
+                <div class="acc-body acc-body-indented">
+                  <div class="acc-divider"></div>
+                  <p class="text-sm sm:text-base leading-relaxed m-0" style="color: var(--text-secondary);">${f.a}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          const trigger = item.querySelector('.acc-trigger');
+          trigger.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            item.classList.toggle('open', !isOpen);
+            trigger.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+          });
+          faqList.appendChild(item);
+        });
+      }
+
+      initSegmentedTabs('faqFilterTabs', 'faqFilterThumb', (btn) => {
+        currentFaqCat = btn.dataset.cat;
+        renderFaqs();
+      });
+      renderFaqs();
+
+      /* ======================================================================
+         13. CONNECTED DUAL-CHANNEL SMS & EMAIL OTP AUTH + SCAN HISTORY
+         ====================================================================== */
+      function getUsers() {
+        try {
+          const list = JSON.parse(localStorage.getItem(KEYS.USERS) || '[]');
+          if (!Array.isArray(list) || list.length === 0) {
+            localStorage.setItem(KEYS.USERS, JSON.stringify([DEMO_ACCOUNT]));
+            return [DEMO_ACCOUNT];
+          }
+          return list;
+        } catch {
+          return [DEMO_ACCOUNT];
+        }
+      }
+
+      function saveUser(user) {
+        const users = getUsers();
+        if (!users.some((u) => u.email.toLowerCase() === user.email.toLowerCase())) {
+          users.push(user);
+          localStorage.setItem(KEYS.USERS, JSON.stringify(users));
+        }
+      }
+
+      function getActiveSession() {
+        try { return JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null'); } catch { return null; }
+      }
+
+      function getAllHistory() {
+        try { return JSON.parse(localStorage.getItem(KEYS.HISTORY) || '{}'); } catch { return {}; }
+      }
+
+      function saveScanToHistory(email, entry) {
+        const all = getAllHistory();
+        const key = email.toLowerCase();
+        all[key] = [entry, ...(all[key] || [])].slice(0, 20);
+        localStorage.setItem(KEYS.HISTORY, JSON.stringify(all));
+      }
+
+      const authModal = document.getElementById('authModal');
+      const authFormsStep = document.getElementById('authFormsStep');
+      const authOtpStep = document.getElementById('authOtpStep');
+      const authModeTabs = document.getElementById('authModeTabs');
+      const authModeThumb = document.getElementById('authModeThumb');
+      const signupForm = document.getElementById('signupForm');
+      const loginForm = document.getElementById('loginForm');
+      const authInlineMsg = document.getElementById('authInlineMsg');
+      const otpInlineMsg = document.getElementById('otpInlineMsg');
+      const otpBoxes = Array.from(document.querySelectorAll('.otp-box'));
+      const resendOtpBtn = document.getElementById('resendOtpBtn');
+      const otpExpiryBadge = document.getElementById('otpExpiryBadge');
+      const attemptsText = document.getElementById('attemptsText');
+
+      let pendingAuth = null;
+      let activeOtp = '';
+      let otpExpiresAt = 0;
+      let resendSecs = 0;
+      let wrongAttempts = 0;
+      let otpTimer = null;
+
+      function setAuthMode(mode) {
+        authInlineMsg.classList.add('hidden');
+        authModeTabs.querySelectorAll('[role="tab"]').forEach((b) => b.setAttribute('aria-selected', b.dataset.mode === mode ? 'true' : 'false'));
+        authModeThumb.style.transform = mode === 'login' ? 'translateX(100%)' : 'translateX(0%)';
+        signupForm.classList.toggle('hidden', mode !== 'signup');
+        loginForm.classList.toggle('hidden', mode !== 'login');
+      }
+
+      authModeTabs.addEventListener('click', (e) => {
+        const b = e.target.closest('[role="tab"]');
+        if (b) setAuthMode(b.dataset.mode);
+      });
+
+      function openAuthModal(mode = 'login') {
+        authFormsStep.classList.remove('hidden');
+        authOtpStep.classList.add('hidden');
+        setAuthMode(mode);
+        authModal.classList.remove('hidden');
+      }
+
+      function closeAuthModal() {
+        clearInterval(otpTimer);
+        authModal.classList.add('hidden');
+      }
+
+      document.getElementById('navLoginBtn').addEventListener('click', () => openAuthModal('login'));
+      document.getElementById('footerLoginBtn').addEventListener('click', () => openAuthModal('login'));
+      document.getElementById('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+
+      document.getElementById('fillDemoAccountBtn').addEventListener('click', () => {
+        document.getElementById('liCode').value = DEMO_ACCOUNT.countryCode;
+        document.getElementById('liMobile').value = DEMO_ACCOUNT.mobile;
+        document.getElementById('liEmail').value = DEMO_ACCOUNT.email;
+        showToast('Demo HookBreak account filled.');
+      });
+
+      function showAuthError(el, msg) {
+        el.classList.remove('hidden');
+        el.style.background = 'rgba(200, 30, 30, 0.1)';
+        el.style.borderColor = 'rgba(200, 30, 30, 0.35)';
+        el.style.color = 'var(--accent-red)';
+        el.textContent = msg;
+      }
+
+      function generateCryptoOtp() {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return String(arr[0] % 1000000).padStart(6, '0');
+      }
+
+      function startOtpVerification(details) {
+        pendingAuth = details;
+        activeOtp = generateCryptoOtp();
+        wrongAttempts = 0;
+        attemptsText.textContent = '5 attempts remaining';
+        otpInlineMsg.classList.add('hidden');
+        otpBoxes.forEach((b) => { b.value = ''; b.classList.remove('filled', 'error-shake'); });
+
+        const last4 = details.mobile.slice(-4);
+        document.getElementById('maskedMobile').textContent = `${details.countryCode} ••••••${last4}`;
+        const [local, dom] = details.email.split('@');
+        document.getElementById('maskedEmail').textContent = `${local[0]}•••••@${dom}`;
+
+        document.getElementById('simSmsText').textContent = `Your HookBreak verification code is ${activeOtp}. Valid for 5 mins. Never share this OTP with anyone.`;
+        document.getElementById('simEmailText').textContent = `Use verification code ${activeOtp} to complete your HookBreak ${details.mode === 'signup' ? 'Sign Up' : 'Log In'}.`;
+
+        authFormsStep.classList.add('hidden');
+        authOtpStep.classList.remove('hidden');
+
+        clearInterval(otpTimer);
+        resendSecs = 60;
+        otpExpiresAt = Date.now() + 5 * 60 * 1000;
+        function tick() {
+          if (resendSecs > 0) {
+            resendOtpBtn.disabled = true;
+            resendOtpBtn.textContent = `Resend OTP (${resendSecs}s)`;
+            resendSecs -= 1;
+          } else {
+            resendOtpBtn.disabled = false;
+            resendOtpBtn.textContent = 'Resend OTP to SMS & Email';
+          }
+          const rem = Math.max(0, otpExpiresAt - Date.now());
+          const m = String(Math.floor(rem / 60000)).padStart(2, '0');
+          const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, '0');
+          otpExpiryBadge.textContent = rem > 0 ? `Expires in ${m}:${s}` : 'OTP Expired';
+        }
+        tick();
+        otpTimer = setInterval(tick, 1000);
+        otpBoxes[0].focus();
+        showToast('6-digit OTP sent via SMS (VM-HKBRK) & Email.');
+      }
+
+      signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('suName').value.trim();
+        const countryCode = document.getElementById('suCode').value;
+        const mobile = document.getElementById('suMobile').value.replace(/\D/g, '');
+        const email = document.getElementById('suEmail').value.trim().toLowerCase();
+        if (name.length < 2) return showAuthError(authInlineMsg, 'Please enter your full name.');
+        if ((countryCode === '+91' && mobile.length !== 10) || mobile.length < 7) return showAuthError(authInlineMsg, 'Please enter a valid mobile number.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showAuthError(authInlineMsg, 'Please enter a valid email address.');
+        startOtpVerification({ mode: 'signup', name, countryCode, mobile, email });
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const countryCode = document.getElementById('liCode').value;
+        const mobile = document.getElementById('liMobile').value.replace(/\D/g, '');
+        const email = document.getElementById('liEmail').value.trim().toLowerCase();
+        const matched = getUsers().find((u) => u.countryCode === countryCode && u.mobile === mobile && u.email.toLowerCase() === email);
+        if (!matched) return showAuthError(authInlineMsg, 'No matching HookBreak account found. Try "Fill Demo Registered Account" or Sign Up.');
+        startOtpVerification({ mode: 'login', name: matched.name, countryCode: matched.countryCode, mobile: matched.mobile, email: matched.email });
+      });
+
+      document.getElementById('otpBackBtn').addEventListener('click', () => {
+        clearInterval(otpTimer);
+        authOtpStep.classList.add('hidden');
+        authFormsStep.classList.remove('hidden');
+      });
+
+      resendOtpBtn.addEventListener('click', () => {
+        if (pendingAuth && !resendOtpBtn.disabled) startOtpVerification(pendingAuth);
+      });
+
+      document.getElementById('demoInboxToggle').addEventListener('click', (e) => {
+        const body = document.getElementById('demoInboxBody');
+        const hidden = body.classList.toggle('hidden');
+        e.currentTarget.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+        document.getElementById('demoInboxChevron').textContent = hidden ? '▴' : '▾';
+      });
+
+      document.querySelectorAll('.copy-otp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyToClipboard(activeOtp, `OTP ${activeOtp} copied!`));
+      });
+
+      // 6-box OTP keyboard & paste UX
+      otpBoxes.forEach((box, idx) => {
+        box.addEventListener('input', (e) => {
+          const d = e.target.value.replace(/\D/g, '').slice(-1);
+          e.target.value = d;
+          e.target.classList.toggle('filled', Boolean(d));
+          e.target.classList.remove('error-shake');
+          if (d && idx < 5) otpBoxes[idx + 1].focus();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            otpBoxes[idx - 1].focus();
+            otpBoxes[idx - 1].value = '';
+            otpBoxes[idx - 1].classList.remove('filled');
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            e.preventDefault(); otpBoxes[idx - 1].focus();
+          } else if (e.key === 'ArrowRight' && idx < 5) {
+            e.preventDefault(); otpBoxes[idx + 1].focus();
+          }
+        });
+        box.addEventListener('paste', (e) => {
+          e.preventDefault();
+          const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          pasted.split('').forEach((ch, i) => {
+            if (otpBoxes[i]) { otpBoxes[i].value = ch; otpBoxes[i].classList.add('filled'); }
+          });
+          otpBoxes[Math.min(pasted.length, 5)].focus();
+        });
+      });
+
+      document.getElementById('otpVerifyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (Date.now() > otpExpiresAt) return showAuthError(otpInlineMsg, 'OTP expired. Please resend.');
+        if (wrongAttempts >= 5) return showAuthError(otpInlineMsg, 'Too many attempts. Please resend a new OTP.');
+        const code = otpBoxes.map((b) => b.value).join('');
+        if (code.length < 6) return showAuthError(otpInlineMsg, 'Please enter all 6 digits.');
+        if (code !== activeOtp) {
+          wrongAttempts += 1;
+          const left = Math.max(0, 5 - wrongAttempts);
+          attemptsText.textContent = `${left} attempts remaining`;
+          otpBoxes.forEach((b) => b.classList.add('error-shake'));
+          return showAuthError(otpInlineMsg, `Incorrect OTP. ${left} attempts left.`);
+        }
+
+        if (pendingAuth.mode === 'signup') saveUser({ ...pendingAuth, createdAt: new Date().toISOString() });
+        localStorage.setItem(KEYS.SESSION, JSON.stringify({ ...pendingAuth, verifiedAt: new Date().toLocaleString() }));
+        closeAuthModal();
+        syncAuthUI();
+        showToast(`Welcome to HookBreak, ${pendingAuth.name}!`);
+      });
+
+      // Navbar Profile Dropdown & Scan History Modal
+      const navUserPill = document.getElementById('navUserPill');
+      const navUserDropdown = document.getElementById('navUserDropdown');
+      const historyModal = document.getElementById('historyModal');
+
+      navUserPill.addEventListener('click', () => {
+        const isHidden = navUserDropdown.classList.toggle('hidden');
+        navUserPill.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+      });
+
+      function openHistoryModal() {
+        navUserDropdown.classList.add('hidden');
+        refreshHistoryUI();
+        historyModal.classList.remove('hidden');
+      }
+
+      document.getElementById('ddOpenHistoryBtn').addEventListener('click', openHistoryModal);
+      document.getElementById('heroOpenHistoryBtn').addEventListener('click', openHistoryModal);
+      document.getElementById('closeHistoryModalBtn').addEventListener('click', () => historyModal.classList.add('hidden'));
+
+      document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        const s = getActiveSession();
+        if (!s) return;
+        const all = getAllHistory();
+        all[s.email.toLowerCase()] = [];
+        localStorage.setItem(KEYS.HISTORY, JSON.stringify(all));
+        refreshHistoryUI();
+        showToast('Scan history cleared.');
+      });
+
+      document.getElementById('ddLogoutBtn').addEventListener('click', () => {
+        localStorage.removeItem(KEYS.SESSION);
+        navUserDropdown.classList.add('hidden');
+        syncAuthUI();
+        showToast('Logged out of HookBreak.');
+      });
+
+      function refreshHistoryUI() {
+        const s = getActiveSession();
+        const items = s ? (getAllHistory()[s.email.toLowerCase()] || []) : [];
+        document.getElementById('ddScanCount').textContent = String(items.length);
+        const container = document.getElementById('historyModalList');
+        container.innerHTML = '';
+        if (items.length === 0) {
+          container.innerHTML = '<p class="text-sm text-center py-6" style="color: var(--text-muted);">No saved scans yet. Any call, number, or link you scan while logged in appears here.</p>';
+          return;
+        }
+        items.forEach((it) => {
+          const row = document.createElement('div');
+          row.className = 'glass rounded-2xl p-3.5 text-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-bold uppercase" style="color: ${it.verdict === 'scam' ? 'var(--accent-red)' : 'var(--accent-teal)'};">${it.verdict} (${it.riskPct}%) • ${it.lang}</span>
+              <span style="color: var(--text-muted);">${it.date}</span>
+            </div>
+            <p class="m-0 font-medium truncate" style="color: var(--text-primary);"></p>
+          `;
+          row.querySelector('p').textContent = it.input;
+          container.appendChild(row);
+        });
+      }
+
+      function syncAuthUI() {
+        const s = getActiveSession();
+        const loggedIn = Boolean(s && s.email);
+        document.getElementById('navLoginBtn').classList.toggle('hidden', loggedIn);
+        document.getElementById('navUserWrap').classList.toggle('hidden', !loggedIn);
+        document.getElementById('heroProtectedBadge').classList.toggle('hidden', !loggedIn);
+        document.getElementById('autoFillAccountBadge').classList.toggle('hidden', !loggedIn);
+
+        if (loggedIn) {
+          const initials = s.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+          document.getElementById('navUserAvatar').textContent = initials;
+          document.getElementById('navUserFirst').textContent = s.name.split(/\s+/)[0];
+          document.getElementById('ddFullName').textContent = s.name;
+          document.getElementById('ddMobile').textContent = `${s.countryCode} ${s.mobile}`;
+          document.getElementById('ddEmail').textContent = s.email;
+          document.getElementById('heroProtectedText').textContent = `Protected as ${s.name} · Dual-OTP Verified`;
+
+          // Pre-fill Gov Alert Hub packet with logged-in user details
+          document.getElementById('pktComplainantName').value = s.name;
+          document.getElementById('pktComplainantMobile').value = `${s.countryCode} ${s.mobile}`;
+          document.getElementById('pktComplainantEmail').value = s.email;
+          refreshHistoryUI();
+        }
+      }
+
+      /* ======================================================================
+         14. FULL-SCREEN ACCESSIBLE PANIC MODE MODAL
+         ====================================================================== */
+      const panicModal = document.getElementById('panicModal');
+      const panicScreen1 = document.getElementById('panicScreen1');
+      const panicScreen2 = document.getElementById('panicScreen2');
+      const panicTacticsList = document.getElementById('panicTacticsList');
+      const panicTextInput = document.getElementById('panicTextInput');
+      const panicValidationError = document.getElementById('panicValidationError');
+      const panicSelected = new Set();
+
+      PANIC_TACTICS.forEach((t) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'panic-tactic-btn';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.innerHTML = `<span class="panic-checkbox" aria-hidden="true"></span><span>${t.label}</span>`;
+        btn.addEventListener('click', () => {
+          const on = !panicSelected.has(t.id);
+          if (on) panicSelected.add(t.id); else panicSelected.delete(t.id);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.querySelector('.panic-checkbox').textContent = on ? '✓' : '';
+          panicValidationError.classList.add('hidden');
+        });
+        panicTacticsList.appendChild(btn);
+      });
+
+      function openPanicMode() {
+        panicScreen1.classList.remove('hidden');
+        panicScreen2.classList.add('hidden');
+        panicModal.classList.remove('hidden');
+        panicModal.scrollTop = 0;
+      }
+
+      document.getElementById('openPanicNavBtn').addEventListener('click', openPanicMode);
+      document.getElementById('openPanicHeroBtn').addEventListener('click', openPanicMode);
+      document.getElementById('footerPanicBtn').addEventListener('click', openPanicMode);
+      document.getElementById('closePanicBtn').addEventListener('click', () => panicModal.classList.add('hidden'));
+
+      document.getElementById('panicExampleBtn').addEventListener('click', () => {
+        panicSelected.clear();
+        ['digital_arrest', 'stay_on_call', 'keep_secret', 'fake_authority'].forEach((id) => panicSelected.add(id));
+        Array.from(panicTacticsList.children).forEach((btn, i) => {
+          const on = panicSelected.has(PANIC_TACTICS[i].id);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.querySelector('.panic-checkbox').textContent = on ? '✓' : '';
+        });
+        panicTextInput.value = 'A man in a police uniform on WhatsApp video says he is from CBI Mumbai. He says I am under digital arrest and must transfer my savings to an RBI safe account.';
+        panicValidationError.classList.add('hidden');
+      });
+
+      document.getElementById('panicCheckBtn').addEventListener('click', () => {
+        const text = panicTextInput.value.trim();
+        if (panicSelected.size === 0 && !text) {
+          panicValidationError.textContent = 'Please tap at least one box above or write what the caller said.';
+          panicValidationError.classList.remove('hidden');
+          return;
+        }
+        const res = analyzeScamInput({ mode: 'message', text, tactics: Array.from(panicSelected) });
+        const isDanger = res.verdict === 'scam';
+        panicScreen2.style.backgroundColor = isDanger ? '#B91C1C' : '#92400E';
+        document.getElementById('panicGiantVerdict').textContent = isDanger ? 'HANG UP' : 'BE CAREFUL';
+        document.getElementById('panicHeadline').textContent = res.headline;
+
+        const whyUl = document.getElementById('panicWhyList');
+        whyUl.innerHTML = '';
+        res.why.forEach((w) => { const li = document.createElement('li'); li.textContent = w; whyUl.appendChild(li); });
+
+        document.getElementById('panicSayThis').textContent = `“${res.sayThis}”`;
+
+        const stepsOl = document.getElementById('panicStepsList');
+        stepsOl.innerHTML = '';
+        res.nextSteps.forEach((s) => { const li = document.createElement('li'); li.textContent = s; stepsOl.appendChild(li); });
+
+        const waMsg = 'I just got a suspicious scam call. I used HookBreak, hung up, and I am safe. Please beware of fake police/CBI/bank calls or OTP requests. Call 1930 if needed.';
+        document.getElementById('panicWhatsAppBtn').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+
+        panicScreen1.classList.add('hidden');
+        panicScreen2.classList.remove('hidden');
+        panicModal.scrollTop = 0;
+        document.getElementById('panicGiantVerdict').focus();
+      });
+
+      document.getElementById('panicResetBtn').addEventListener('click', () => {
+        panicSelected.clear();
+        Array.from(panicTacticsList.children).forEach((btn) => {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.querySelector('.panic-checkbox').textContent = '';
+        });
+        panicTextInput.value = '';
+        panicScreen2.classList.add('hidden');
+        panicScreen1.classList.remove('hidden');
+      });
+
+      /* ======================================================================
+         15. INTERACTIVE HTML5 LIQUID-PARTICLE CANVAS
+         ====================================================================== */
+      const canvas = document.getElementById('liquidCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let pointer = { x: -999, y: -999 };
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 38)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: 1.5 + Math.random() * 2.2,
+        }));
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('pointermove', (e) => { pointer.x = e.clientX; pointer.y = e.clientY; });
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const dotColor = isDark ? 'rgba(96, 165, 250, 0.35)' : 'rgba(180, 140, 95, 0.35)';
+        const lineColor = isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(180, 140, 95, 0.14)';
+
+        for (let i = 0; i < particles.length; i += 1) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = dotColor;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j += 1) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = lineColor;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      window.onload = function () {
+        getUsers();
+        syncAuthUI();
+        resizeCanvas();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          animateCanvas();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
